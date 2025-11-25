@@ -4,6 +4,7 @@ import { Sparkles, LogOut, Mail, Calendar, CheckSquare, Settings } from "lucide-
 import { ChatPanel } from "@/components/dashboard/chat-panel"
 import { NudgesPanel } from "@/components/dashboard/nudges-panel"
 import { ConnectionsDropdown } from "@/components/dashboard/connections-dropdown"
+import { NavTabs } from "@/components/dashboard/nav-tabs"
 
 export default async function DashboardPage() {
     // Get authenticated user
@@ -126,37 +127,11 @@ export default async function DashboardPage() {
             </header>
 
             {/* Navigation Tabs */}
-            <nav className="mb-8 relative z-10">
-                <ul className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-4">
-                    <li>
-                        <a className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10182c]/50 hover:bg-[#10182c] transition-colors border border-[#2c3b5a]" href="#">
-                            <Settings className="w-4 h-4" />
-                            <span>Connections</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10182c]/50 hover:bg-[#10182c] transition-colors border border-[#2c3b5a]" href="#">
-                            <Mail className="w-4 h-4" />
-                            <span>Emails</span>
-                            <span className="ml-1 text-xs font-bold bg-[#2c3b5a] text-slate-300 px-2 py-0.5 rounded-full">{stats.unreadEmails}</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a className="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-neon-cyan/10 text-neon-cyan font-medium border border-neon-cyan/30 shadow-glow-primary" href="#">
-                            <Calendar className="w-4 h-4" />
-                            <span className="font-bold">Events</span>
-                            <span className="ml-1 text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-fuchsia-500 px-2 py-0.5 rounded-full shadow-glow-pink">{stats.todayEvents}</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10182c]/50 hover:bg-[#10182c] transition-colors border border-[#2c3b5a]" href="#">
-                            <CheckSquare className="w-4 h-4" />
-                            <span>Todos</span>
-                            <span className="ml-1 text-xs font-bold bg-[#2c3b5a] text-slate-300 px-2 py-0.5 rounded-full">{stats.todoNotes}</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
+            <NavTabs
+                emailCount={stats.unreadEmails}
+                eventCount={stats.todayEvents}
+                todoCount={stats.todoNotes}
+            />
 
             {/* Main Content */}
             <main className="flex-grow grid grid-cols-1 lg:grid-cols-3 gap-8 relative z-10">
