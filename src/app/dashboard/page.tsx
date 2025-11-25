@@ -3,6 +3,7 @@ import { cookies } from "next/headers"
 import { Sparkles, LogOut } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ChatPanel } from "@/components/dashboard/chat-panel"
+import { ConnectionsModal } from "@/components/dashboard/connections-modal"
 
 export default async function DashboardPage() {
     // Get authenticated user
@@ -45,6 +46,8 @@ export default async function DashboardPage() {
         { app_type: 'apple_mail', status: hasICloud ? 'connected' : 'disconnected' },
         { app_type: 'apple_calendar', status: hasICloud ? 'connected' : 'disconnected' },
         { app_type: 'bear', status: hasBear ? 'connected' : 'disconnected' },
+        { app_type: 'cursor', status: 'connected' },
+        { app_type: 'antigravity', status: 'connected' },
     ]
 
     // Fetch real stats from integrations
@@ -92,11 +95,11 @@ export default async function DashboardPage() {
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-neon-pink/10 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
 
             {/* Header */}
-            <header className="relative z-10 p-6 md:p-8 border-b border-glass-dark">
+            <header className="relative z-10 p-6 border-b border-glass-dark">
                 <div className="container mx-auto flex justify-between items-center">
                     <div className="flex items-center gap-4">
-                        <Sparkles className="text-neon-cyan w-8 h-8 md:w-10 md:h-10" style={{ filter: 'drop-shadow(0 0 8px currentColor)' }} />
-                        <h1 className="font-display text-2xl md:text-3xl font-bold tracking-wider text-white uppercase">
+                        <Sparkles className="text-neon-cyan w-8 h-8" style={{ filter: 'drop-shadow(0 0 8px currentColor)' }} />
+                        <h1 className="font-display text-2xl font-bold tracking-wider text-white uppercase">
                             Matthew's AI
                         </h1>
                     </div>
@@ -115,50 +118,45 @@ export default async function DashboardPage() {
             </header>
 
             {/* Main Content */}
-            <main className="relative z-10 p-6 md:p-8 container mx-auto h-[calc(100vh-100px)]">
-                <div className="grid grid-cols-1 lg:grid-cols-[300px,1fr] gap-8 h-full">
-                    {/* Left Column: Stats */}
-                    <div className="space-y-6">
-                        {/* Connected Apps */}
-                        <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
-                            <div className="relative">
-                                <p className="font-display text-4xl font-bold text-neon-cyan" style={{ textShadow: '0 0 10px currentColor' }}>
-                                    {connections?.filter(c => c.status === 'connected').length || 0}/6
-                                </p>
-                                <div className="absolute inset-0 bg-neon-cyan/20 blur-lg"></div>
-                            </div>
-                            <p className="mt-2 text-sm uppercase tracking-widest text-slate-400 font-display">Apps</p>
-                        </div>
+            <main className="relative z-10 p-6 container mx-auto h-[calc(100vh-88px)]">
+                <div className="grid grid-cols-1 lg:grid-cols-[220px,1fr] gap-6 h-full">
+                    {/* Left Column: Stats & Connections */}
+                    <div className="flex flex-col gap-4">
+                        {/* Connections Button */}
+                        <ConnectionsModal initialConnections={connections} />
 
-                        {/* Unread Emails */}
-                        <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
-                            <div className="relative">
-                                <p className="font-display text-4xl font-bold text-white">
-                                    {stats.unreadEmails}
-                                </p>
+                        {/* Stats Cards - Compact Vertical Stack */}
+                        <div className="space-y-4 flex-1 overflow-y-auto pr-2 custom-scrollbar">
+                            {/* Unread Emails */}
+                            <div className="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300 min-h-[120px]">
+                                <div className="relative">
+                                    <p className="font-display text-3xl font-bold text-white">
+                                        {stats.unreadEmails}
+                                    </p>
+                                </div>
+                                <p className="mt-2 text-xs uppercase tracking-widest text-slate-400 font-display">Emails</p>
                             </div>
-                            <p className="mt-2 text-sm uppercase tracking-widest text-slate-400 font-display">Emails</p>
-                        </div>
 
-                        {/* Events */}
-                        <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
-                            <div className="relative">
-                                <p className="font-display text-4xl font-bold text-neon-pink" style={{ textShadow: '0 0 10px currentColor' }}>
-                                    {stats.todayEvents}
-                                </p>
-                                <div className="absolute inset-0 bg-neon-pink/20 blur-lg"></div>
+                            {/* Events */}
+                            <div className="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300 min-h-[120px]">
+                                <div className="relative">
+                                    <p className="font-display text-3xl font-bold text-neon-pink" style={{ textShadow: '0 0 10px currentColor' }}>
+                                        {stats.todayEvents}
+                                    </p>
+                                    <div className="absolute inset-0 bg-neon-pink/20 blur-lg"></div>
+                                </div>
+                                <p className="mt-2 text-xs uppercase tracking-widest text-slate-400 font-display">Events</p>
                             </div>
-                            <p className="mt-2 text-sm uppercase tracking-widest text-slate-400 font-display">Events</p>
-                        </div>
 
-                        {/* Todos */}
-                        <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
-                            <div className="relative">
-                                <p className="font-display text-4xl font-bold text-white">
-                                    {stats.todoNotes}
-                                </p>
+                            {/* Todos */}
+                            <div className="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300 min-h-[120px]">
+                                <div className="relative">
+                                    <p className="font-display text-3xl font-bold text-white">
+                                        {stats.todoNotes}
+                                    </p>
+                                </div>
+                                <p className="mt-2 text-xs uppercase tracking-widest text-slate-400 font-display">Todos</p>
                             </div>
-                            <p className="mt-2 text-sm uppercase tracking-widest text-slate-400 font-display">Todos</p>
                         </div>
                     </div>
 
