@@ -89,6 +89,15 @@ export default async function DashboardPage() {
         }
     }
 
+    // Generate real nudges from data
+    let nudges: any[] = []
+    try {
+        const { generateNudges } = await import('@/lib/integrations/nudges')
+        nudges = await generateNudges()
+    } catch (error) {
+        console.error('Error generating nudges:', error)
+    }
+
     return (
         <div className="min-h-screen flex flex-col p-4 sm:p-6 lg:p-8 bg-[#0a0f1f] text-slate-300 relative">
             {/* Background gradient blobs */}
@@ -140,8 +149,8 @@ export default async function DashboardPage() {
                                             <p className="text-xs text-slate-400">{conn.description}</p>
                                         </div>
                                         <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${conn.status === 'connected'
-                                                ? 'text-neon-cyan bg-neon-cyan/20'
-                                                : 'text-slate-400 bg-[#2c3b5a]'
+                                            ? 'text-neon-cyan bg-neon-cyan/20'
+                                            : 'text-slate-400 bg-[#2c3b5a]'
                                             }`}>
                                             {conn.status === 'connected' ? 'ACTIVE' : 'OFFLINE'}
                                         </span>
@@ -201,7 +210,7 @@ export default async function DashboardPage() {
                 </div>
 
                 {/* Nudges & Alerts */}
-                <NudgesPanel />
+                <NudgesPanel nudges={nudges} />
             </main>
         </div>
     )

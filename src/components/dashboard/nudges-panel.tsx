@@ -2,46 +2,39 @@
 
 import { Bell, AlertTriangle, Users, Calendar } from "lucide-react"
 
-export function NudgesPanel() {
-    const nudges = [
+interface Nudge {
+    id: string
+    type: 'urgent' | 'followup' | 'conflict' | 'reminder' | 'suggestion'
+    icon: string
+    iconColor: string
+    title: string
+    description: string
+    actions: Array<{ label: string; primary: boolean; action?: string }>
+    hasIndicator: boolean
+    priority: number
+}
+
+export function NudgesPanel({ nudges: realNudges }: { nudges: Nudge[] }) {
+    // Icon mapping
+    const iconMap: Record<string, any> = {
+        'AlertTriangle': AlertTriangle,
+        'Users': Users,
+        'Calendar': Calendar,
+        'Bell': Bell
+    }
+
+    // Use real nudges if available, otherwise show demo data
+    const nudges = realNudges.length > 0 ? realNudges : [
         {
-            id: 1,
-            type: 'urgent',
-            icon: AlertTriangle,
-            iconColor: 'text-yellow-400',
-            title: 'Urgent: Project Deadline Approaching',
-            description: 'Project Phoenix final report is due tomorrow. Do you want me to draft an outline based on your recent notes?',
-            actions: [
-                { label: 'Draft Outline', primary: true },
-                { label: 'Dismiss', primary: false }
-            ],
-            hasIndicator: true
-        },
-        {
-            id: 2,
-            type: 'followup',
-            icon: Users,
+            id: 'demo-1',
+            type: 'suggestion' as const,
+            icon: 'Bell',
             iconColor: 'text-neon-cyan',
-            title: 'Follow up with Sarah Connor',
-            description: 'You received an email from Sarah 3 days ago regarding the T-800 series specs. Suggest drafting a reply?',
-            actions: [
-                { label: 'Draft Reply', primary: true },
-                { label: 'Mark as Done', primary: false }
-            ],
-            hasIndicator: false
-        },
-        {
-            id: 3,
-            type: 'conflict',
-            icon: Calendar,
-            iconColor: 'text-pink-400',
-            title: 'Scheduling Conflict Detected',
-            description: 'Your \'Design Sync\' and \'Dentist Appointment\' events overlap. I can try to reschedule the sync meeting.',
-            actions: [
-                { label: 'Reschedule', primary: true },
-                { label: 'Ignore', primary: false }
-            ],
-            hasIndicator: false
+            title: 'No active nudges',
+            description: 'Your AI assistant will notify you here when it finds important items that need your attention.',
+            actions: [],
+            hasIndicator: false,
+            priority: 10
         }
     ]
 
@@ -51,16 +44,18 @@ export function NudgesPanel() {
             <div className="flex items-center gap-3 p-4 border-b border-[#2c3b5a]">
                 <Bell className="text-neon-cyan w-5 h-5" />
                 <h3 className="font-display text-lg font-bold text-white">Nudges & Alerts</h3>
-                <div className="relative flex h-3 w-3 ml-auto">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-yellow-500 border-2 border-[#10182c]"></span>
-                </div>
+                {realNudges.length > 0 && (
+                    <div className="relative flex h-3 w-3 ml-auto">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-3 w-3 bg-yellow-500 border-2 border-[#10182c]"></span>
+                    </div>
+                )}
             </div>
 
             {/* Nudges List */}
             <div className="p-4 flex-grow space-y-4 overflow-y-auto">
                 {nudges.map((nudge) => {
-                    const Icon = nudge.icon
+                    const Icon = iconMap[nudge.icon] || Bell
                     return (
                         <div
                             key={nudge.id}
@@ -73,19 +68,21 @@ export function NudgesPanel() {
                                     <p className="text-xs text-slate-400 mt-1">{nudge.description}</p>
                                 </div>
                             </div>
-                            <div className="mt-3 flex gap-2">
-                                {nudge.actions.map((action, idx) => (
-                                    <button
-                                        key={idx}
-                                        className={`text-xs font-semibold px-3 py-1 rounded-md transition-colors ${action.primary
-                                                ? 'bg-neon-cyan/20 text-neon-cyan hover:bg-neon-cyan/30'
-                                                : 'bg-[#2c3b5a]/50 text-slate-400 hover:bg-[#2c3b5a]'
-                                            }`}
-                                    >
-                                        {action.label}
-                                    </button>
-                                ))}
-                            </div>
+                            {nudge.actions.length > 0 && (
+                                <div className="mt-3 flex gap-2">
+                                    {nudge.actions.map((action, idx) => (
+                                        <button
+                                            key={idx}
+                                            className={`text-xs font-semibold px-3 py-1 rounded-md transition-colors ${action.primary
+                                                    ? 'bg-neon-cyan/20 text-neon-cyan hover:bg-neon-cyan/30'
+                                                    : 'bg-[#2c3b5a]/50 text-slate-400 hover:bg-[#2c3b5a]'
+                                                }`}
+                                        >
+                                            {action.label}
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
                             {nudge.hasIndicator && (
                                 <div className="absolute top-2 right-2 h-2 w-2 rounded-full bg-yellow-400 shadow-glow-yellow"></div>
                             )}
