@@ -78,7 +78,7 @@ export function ChatPanel() {
             {/* Messages */}
             <div className="flex-grow flex items-center justify-center text-center my-8 z-10 overflow-y-auto">
                 {messages.length === 0 ? (
-                    <p className="text-slate-400">Ready to help! Ask me anything...</p>
+                    <div className="w-full h-full"></div>
                 ) : (
                     <div className="w-full space-y-4">
                         {messages.map((msg, i) => (
@@ -88,8 +88,8 @@ export function ChatPanel() {
                             >
                                 <div
                                     className={`max-w-[85%] rounded-2xl px-5 py-3 shadow-sm ${msg.role === "user"
-                                            ? "bg-neon-cyan text-background-dark font-medium shadow-glow-primary"
-                                            : "bg-[#0a0f1f]/80 border border-[#2c3b5a] text-slate-200"
+                                        ? "bg-neon-cyan text-background-dark font-medium shadow-glow-primary"
+                                        : "bg-[#0a0f1f]/80 border border-[#2c3b5a] text-slate-200"
                                         }`}
                                 >
                                     <div className="text-sm whitespace-pre-wrap leading-relaxed">{msg.content}</div>
