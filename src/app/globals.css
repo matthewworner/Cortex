@@ -1,26 +1,112 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Everforest Light (Medium) - Based on Bear/VS Code theme */
+    /* Background: #FDF6E3 (99% 96% 89%) */
+    --background: 49 56% 96%;
+    /* Foreground: #5C6A72 (36% 42% 45%) */
+    --foreground: 200 17% 40%;
+    /* Card: #F4F0D9 (96% 94% 85%) */
+    --card: 50 56% 90%;
+    --card-foreground: 200 17% 40%;
+    /* Primary: #8DA101 (Green accent) */
+    --primary: 72 98% 32%;
+    --primary-foreground: 49 56% 96%;
+    /* Secondary: #E6E2CC (90% 89% 80%) */
+    --secondary: 48 35% 85%;
+    --secondary-foreground: 200 17% 40%;
+    /* Muted: #E0DCC7 (88% 86% 78%) */
+    --muted: 48 32% 83%;
+    --muted-foreground: 100 8% 55%;
+    /* Accent: #35A77C (Aqua green) */
+    --accent: 159 64% 43%;
+    --accent-foreground: 49 56% 96%;
+    /* Border: #BDC3AF (74% 76% 69%) */
+    --border: 80 14% 72%;
+    --input: 80 14% 72%;
+    /* Ring: #8DA101 (Green accent) */
+    --ring: 72 98% 32%;
+
+    /* Everforest accent colors */
+    --everforest-red: 3 95% 64%;
+    /* #F85552 */
+    --everforest-orange: 21 94% 57%;
+    /* #F57D26 */
+    --everforest-yellow: 42 100% 44%;
+    /* #DFA000 */
+    --everforest-green: 72 98% 32%;
+    /* #8DA101 */
+    --everforest-aqua: 159 64% 43%;
+    /* #35A77C */
+    --everforest-blue: 201 55% 50%;
+    /* #3A94C5 */
+    --everforest-purple: 322 59% 65%;
+    /* #DF69BA */
+  }
+
+  .dark {
+    /* Everforest Dark (Medium) */
+    /* Background: #2D353B (18% 21% 23%) */
+    --background: 200 35% 20%;
+    /* Foreground: #D3C6AA (83% 78% 67%) */
+    --foreground: 40 32% 75%;
+    /* Card: #343F44 (20% 25% 27%) */
+    --card: 200 35% 23%;
+    --card-foreground: 40 32% 75%;
+    /* Primary: #A7C080 (Green accent) */
+    --primary: 95 30% 63%;
+    --primary-foreground: 200 35% 20%;
+    /* Secondary: #3D484D (24% 28% 30%) */
+    --secondary: 200 35% 27%;
+    --secondary-foreground: 40 32% 75%;
+    /* Muted: #475258 (28% 32% 35%) */
+    --muted: 200 35% 31%;
+    --muted-foreground: 120 10% 55%;
+    /* Accent: #83C092 (Aqua green) */
+    --accent: 150 30% 64%;
+    --accent-foreground: 200 35% 20%;
+    /* Border: #4F585E (31% 35% 37%) */
+    --border: 200 35% 34%;
+    --input: 200 35% 34%;
+    /* Ring: #A7C080 (Green accent) */
+    --ring: 95 30% 63%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Everforest-themed glass panels */
+@layer utilities {
+  .glass-panel {
+    background: rgba(244, 240, 217, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .glass {
+    background: rgba(253, 246, 227, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .glass-dark {
+    background: rgba(45, 53, 59, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
 }

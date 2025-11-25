@@ -1,0 +1,240 @@
+// Context builder that aggregates data from connected apps
+// This will gather recent emails, calendar events, tasks, and files
+// to provide Claude with relevant context for user queries
+
+import { getBearIntegration, type BearNote } from '../integrations/bear'
+import { getICloudMail } from '../integrations/icloud-mail'
+import { getICloudCalendar } from '../integrations/icloud-calendar'
+
+export interface AppContext {
+    emails?: {
+        recent: Array<{
+            subject: string
+            from: string
+            snippet: string
+            date: string
+        }>
+    }
+    calendar?: {
+        upcomingEvents: Array<{
+            title: string
+            start: string
+            end: string
+            location?: string
+        }>
+    }
+    tasks?: {
+        todos: Array<{
+            title: string
+            tags: string[]
+            created: string
+        }>
+    }
+    notes?: {
+        today: BearNote[]
+        todos: BearNote[]
+    }
+    files?: {
+        recent: Array<{
+            name: string
+            path: string
+            modified: string
+        }>
+    }
+    browser?: {
+        context: "personal" | "work"
+        recentPages?: Array<{
+            title: string
+            url: string
+            visitedAt: string
+        }>
+    }
+}
+
+export async function buildContext(userId: string): Promise<string> {
+    const context: AppContext = {
+        emails: { recent: [] },
+        calendar: { upcomingEvents: [] },
+        tasks: { todos: [] },
+        files: { recent: [] }
+    }
+
+    // Check which integrations are available
+    const hasICloudCreds = !!(process.env.ICLOUD_EMAIL && process.env.ICLOUD_APP_PASSWORD)
+    const hasBearToken = !!process.env.BEAR_API_TOKEN
+
+    // Fetch data from all available integrations in parallel
+    try {
+        const promises: Promise<any>[] = []
+
+        // iCloud Mail
+        if (hasICloudCreds) {
+            promises.push(
+                (async () => {
+                    try {
+                        const mail = getICloudMail()
+                        const [unreadEmails, stats] = await Promise.all([
+                            mail.getUnreadMessages(),
+                            mail.getStats()
+                        ])
+
+                        context.emails = {
+                            recent: unreadEmails.slice(0, 10).map(email => ({
+                                subject: email.subject,
+                                from: email.from.address,
+                                snippet: email.snippet.substring(0, 150),
+                                date: email.date.toISOString()
+                            }))
+                        }
+
+                        console.log(`✅ Fetched ${unreadEmails.length} unread emails (${stats.unread} total unread)`)
+                    } catch (error) {
+                        console.warn('⚠️ iCloud Mail integration failed:', error)
+                    }
+                })()
+            )
+        }
+
+        // iCloud Calendar
+        if (hasICloudCreds) {
+            promises.push(
+                (async () => {
+                    try {
+                        const calendar = getICloudCalendar()
+                        const [todayEvents, upcomingEvents] = await Promise.all([
+                            calendar.getTodayEvents(),
+                            calendar.listEvents(7) // Next 7 days
+                        ])
+
+                        context.calendar = {
+                            upcomingEvents: upcomingEvents.slice(0, 10).map(event => ({
+                                title: event.title,
+                                start: event.start.toISOString(),
+                                end: event.end.toISOString(),
+                                location: event.location
+                            }))
+                        }
+
+                        console.log(`✅ Fetched ${todayEvents.length} events today, ${upcomingEvents.length} upcoming`)
+                    } catch (error) {
+                        console.warn('⚠️ iCloud Calendar integration failed:', error)
+                    }
+                })()
+            )
+        }
+
+        // Bear Notes
+        if (hasBearToken) {
+            promises.push(
+                (async () => {
+                    try {
+                        const bear = getBearIntegration(process.env.BEAR_API_TOKEN!)
+                        const [todayNotes, todoNotes] = await Promise.all([
+                            bear.getTodayNotes(),
+                            bear.getTodoNotes()
+                        ])
+
+                        context.notes = {
+                            today: todayNotes,
+                            todos: todoNotes
+                        }
+
+                        console.log(`✅ Fetched ${todayNotes.length} notes today, ${todoNotes.length} todo notes`)
+                    } catch (error) {
+                        console.warn('⚠️ Bear integration failed:', error)
+                    }
+                })()
+            )
+        }
+
+        // Wait for all integrations to complete
+        await Promise.all(promises)
+
+    } catch (error) {
+        console.error('Error building context:', error)
+    }
+
+    // Format context for Claude
+    let contextString = "# User's Current Context\n\n"
+
+    // Email context
+    if (context.emails && context.emails.recent.length > 0) {
+        contextString += `## 📧 Unread Emails (${context.emails.recent.length})\n\n`
+        context.emails.recent.forEach(email => {
+            contextString += `- **${email.subject}**\n`
+            contextString += `  From: ${email.from}\n`
+            contextString += `  Date: ${new Date(email.date).toLocaleString()}\n`
+            contextString += `  Preview: ${email.snippet}\n\n`
+        })
+    }
+
+    // Calendar context
+    if (context.calendar && context.calendar.upcomingEvents.length > 0) {
+        contextString += `## 📅 Upcoming Calendar Events (${context.calendar.upcomingEvents.length})\n\n`
+        context.calendar.upcomingEvents.forEach(event => {
+            const start = new Date(event.start)
+            const end = new Date(event.end)
+            contextString += `- **${event.title}**\n`
+            contextString += `  When: ${start.toLocaleString()} - ${end.toLocaleTimeString()}\n`
+            if (event.location) {
+                contextString += `  Where: ${event.location}\n`
+            }
+            contextString += `\n`
+        })
+    }
+
+    // Tasks context
+    if (context.tasks && context.tasks.todos.length > 0) {
+        contextString += `## ✅ Active Tasks (${context.tasks.todos.length})\n\n`
+        context.tasks.todos.forEach(task => {
+            contextString += `- ${task.title}`
+            if (task.tags.length > 0) {
+                contextString += ` [${task.tags.join(", ")}]`
+            }
+            contextString += `\n`
+        })
+        contextString += `\n`
+    }
+
+    // Bear notes context
+    if (context.notes) {
+        if (context.notes.today && context.notes.today.length > 0) {
+            contextString += `## 📝 Today's Notes from Bear (${context.notes.today.length})\n\n`
+            context.notes.today.forEach(note => {
+                const tags = note.tags.length > 0 ? ` [${note.tags.join(", ")}]` : ''
+                contextString += `- **${note.title}**${tags}\n`
+            })
+            contextString += `\n`
+        }
+
+        if (context.notes.todos && context.notes.todos.length > 0) {
+            contextString += `## ✓ Bear Todo Notes (${context.notes.todos.length})\n\n`
+            context.notes.todos.forEach(note => {
+                const tags = note.tags.length > 0 ? ` [${note.tags.join(", ")}]` : ''
+                contextString += `- **${note.title}**${tags}\n`
+            })
+            contextString += `\n`
+        }
+    }
+
+    // No data available message
+    if (!context.emails?.recent.length &&
+        !context.calendar?.upcomingEvents.length &&
+        !context.tasks?.todos.length &&
+        !context.notes?.today?.length &&
+        !context.notes?.todos?.length) {
+
+        contextString += "## ⚠️ No Data Available\n\n"
+
+        if (!hasICloudCreds) {
+            contextString += "- iCloud credentials not configured (ICLOUD_EMAIL and ICLOUD_APP_PASSWORD)\n"
+        }
+        if (!hasBearToken) {
+            contextString += "- Bear API token not configured (BEAR_API_TOKEN)\n"
+        }
+
+        contextString += "\nUser needs to configure their app connections to enable full functionality.\n"
+    }
+
+    return contextString
+}

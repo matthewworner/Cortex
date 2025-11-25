@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Spec Assistant
 
-## Getting Started
+An AI-powered personal assistant that connects to your everyday apps and helps you before you ask.
 
-First, run the development server:
+![Spec Assistant](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+
+## Features
+
+- 🎨 **Premium UI** with glassmorphism and smooth animations
+- 🤖 **AI-Powered** using Claude 3.5 Sonnet
+- 📧 **Email Integration** with Apple Mail
+- 📅 **Calendar Management** with Apple Calendar  
+- 📝 **Task Management** with Bear notes
+- 🌐 **Browser Context** from Safari (personal) and Chrome (work)
+- ⌨️ **Command Palette** - Press Escape anywhere
+
+## Quick Start
 
 ```bash
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp docs/ENV_SETUP.md .env.local
+# Edit .env.local with your API keys
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit http://localhost:3000 and press **Escape** to open the command palette!
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Frontend**: Next.js 14, React, TypeScript
+- **Styling**: Tailwind CSS, Framer Motion
+- **UI Components**: Radix UI
+- **AI**: Anthropic Claude 3.5 Sonnet
+- **Auth & Database**: Supabase
+- **Integrations**: iCloud API, Bear x-callback-url
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+spec-assistant/
+├── src/
+│   ├── app/              # Next.js app router
+│   ├── components/       # React components
+│   └── lib/              # Utilities and integrations
+├── docs/                 # Documentation
+│   ├── PRD.md           # Product Requirements Document
+│   ├── QUICK_SETUP.md   # Quick setup guide
+│   ├── ENV_SETUP.md     # Environment variables
+│   └── integrations/    # Integration-specific docs
+├── scripts/              # Setup and utility scripts
+├── public/               # Static assets
+└── supabase/            # Database migrations
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Development
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Development server
+npm run dev
 
-## Deploy on Vercel
+# Build for production
+npm run build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Start production server
+npm start
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Lint code
+npm run lint
+```
+
+## Roadmap
+
+- [x] Landing page with premium design
+- [x] Command palette with AI chat
+- [x] Claude AI integration
+- [x] Bear notes integration (x-callback-url)
+- [x] Apple Mail integration (App-Specific Passwords)
+- [x] Apple Calendar integration (App-Specific Passwords)
+- [ ] Supabase authentication
+- [ ] AI Context Builder (utilize Mail & Calendar data)
+- [ ] macOS companion app for browser sync
+- [ ] Dashboard for managing connections
+- [ ] Mobile responsive optimization
+
+## License
+
+MIT
+
+---
+
+Built with ❤️ using Next.js, Claude AI, and Tailwind CSS
