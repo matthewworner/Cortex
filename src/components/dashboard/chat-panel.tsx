@@ -65,14 +65,14 @@ export function ChatPanel() {
         <div className="flex flex-col h-full relative">
             {/* Chat Header */}
             <div className="flex-shrink-0 p-6 pb-2">
-                <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">AI Assistant</h2>
-                <p className="text-slate-600 dark:text-slate-400">Ask me about your emails, calendar, and notes.</p>
+                <h2 className="font-display text-2xl font-bold text-white">AI Assistant</h2>
+                <p className="text-slate-400">Ask me about your emails, calendar, and notes.</p>
             </div>
 
             {/* Messages */}
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
                 {messages.length === 0 ? (
-                    <div className="flex items-center justify-center h-full text-slate-500 dark:text-slate-400 italic">
+                    <div className="flex items-center justify-center h-full text-slate-400 italic">
                         Ready to help! Ask me anything...
                     </div>
                 ) : (
@@ -84,8 +84,8 @@ export function ChatPanel() {
                             >
                                 <div
                                     className={`max-w-[85%] rounded-2xl px-5 py-3 shadow-sm ${msg.role === "user"
-                                        ? "bg-neon-cyan text-background-dark font-medium shadow-glow-primary"
-                                        : "bg-background-light/80 dark:bg-surface-dark/80 border border-glass-light dark:border-glass-dark text-slate-800 dark:text-slate-200"
+                                            ? "bg-neon-cyan text-background-dark font-medium shadow-glow-primary"
+                                            : "bg-surface-dark/80 border border-glass-dark text-slate-200"
                                         }`}
                                 >
                                     <div className="text-sm whitespace-pre-wrap leading-relaxed">{msg.content}</div>
@@ -94,7 +94,7 @@ export function ChatPanel() {
                         ))}
                         {isLoading && (
                             <div className="flex justify-start">
-                                <div className="bg-background-light/80 dark:bg-surface-dark/80 border border-glass-light dark:border-glass-dark rounded-2xl px-5 py-3">
+                                <div className="bg-surface-dark/80 border border-glass-dark rounded-2xl px-5 py-3">
                                     <Loader2 className="w-5 h-5 animate-spin text-neon-cyan" />
                                 </div>
                             </div>
@@ -112,7 +112,7 @@ export function ChatPanel() {
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="Ask me anything..."
                         disabled={isLoading}
-                        className="w-full bg-background-light/70 dark:bg-background-dark/70 border-2 border-glass-light dark:border-glass-dark rounded-xl py-3 pl-4 pr-14 focus:outline-none focus:ring-2 focus:ring-neon-cyan focus:border-neon-cyan transition-all duration-300 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400"
+                        className="w-full bg-background-dark/70 border-2 border-glass-dark rounded-xl py-3 pl-4 pr-14 focus:outline-none focus:ring-2 focus:ring-neon-cyan focus:border-neon-cyan transition-all duration-300 text-white placeholder-slate-400"
                     />
                     <button
                         type="submit"

@@ -86,26 +86,26 @@ export default async function DashboardPage() {
     }
 
     return (
-        <div className="relative min-h-screen w-full overflow-hidden bg-background-light dark:bg-background-dark font-sans text-slate-800 dark:text-slate-300">
+        <div className="relative min-h-screen w-full overflow-hidden bg-[#0A192F] font-sans text-slate-300">
             {/* Background Blobs */}
-            <div className="absolute top-0 left-0 w-96 h-96 bg-neon-cyan/20 dark:bg-neon-cyan/10 rounded-full blur-3xl opacity-50 dark:opacity-30 pointer-events-none"></div>
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-neon-pink/20 dark:bg-neon-pink/10 rounded-full blur-3xl opacity-50 dark:opacity-30 pointer-events-none"></div>
+            <div className="absolute top-0 left-0 w-96 h-96 bg-neon-cyan/10 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-neon-pink/10 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
 
             {/* Header */}
-            <header className="relative z-10 p-6 md:p-8 border-b border-glass-light dark:border-glass-dark">
+            <header className="relative z-10 p-6 md:p-8 border-b border-glass-dark">
                 <div className="container mx-auto flex justify-between items-center">
                     <div className="flex items-center gap-4">
                         <Sparkles className="text-neon-cyan w-8 h-8 md:w-10 md:h-10" style={{ filter: 'drop-shadow(0 0 8px currentColor)' }} />
-                        <h1 className="font-display text-2xl md:text-3xl font-bold tracking-wider text-slate-900 dark:text-white uppercase">
+                        <h1 className="font-display text-2xl md:text-3xl font-bold tracking-wider text-white uppercase">
                             Matthew's AI
                         </h1>
                     </div>
                     <div className="flex items-center gap-4">
-                        <span className="hidden md:inline text-sm text-slate-600 dark:text-slate-400 font-display">
+                        <span className="hidden md:inline text-sm text-slate-400 font-display">
                             {displayEmail}
                         </span>
                         <form action="/auth/signout" method="post">
-                            <button className="flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-neon-cyan dark:hover:text-neon-cyan transition-colors duration-300">
+                            <button className="flex items-center gap-2 text-slate-300 hover:text-neon-cyan transition-colors duration-300">
                                 <LogOut className="w-5 h-5" />
                                 <span className="hidden md:inline font-medium">Sign Out</span>
                             </button>
@@ -115,82 +115,57 @@ export default async function DashboardPage() {
             </header>
 
             {/* Main Content */}
-            <main className="relative z-10 p-6 md:p-8 container mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    {/* Left Column: Stats & Chat */}
-                    <div className="lg:col-span-2 space-y-8">
-                        {/* Stats Grid */}
-                        <section className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                            {/* Connected Apps */}
-                            <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
-                                <div className="relative">
-                                    <p className="font-display text-4xl md:text-5xl font-bold text-neon-cyan" style={{ textShadow: '0 0 10px currentColor' }}>
-                                        {connections?.filter(c => c.status === 'connected').length || 0}/6
-                                    </p>
-                                    <div className="absolute inset-0 bg-neon-cyan/20 blur-lg"></div>
-                                </div>
-                                <p className="mt-2 text-sm uppercase tracking-widest text-slate-700 dark:text-slate-400 font-display">Apps</p>
+            <main className="relative z-10 p-6 md:p-8 container mx-auto h-[calc(100vh-100px)]">
+                <div className="grid grid-cols-1 lg:grid-cols-[300px,1fr] gap-8 h-full">
+                    {/* Left Column: Stats */}
+                    <div className="space-y-6">
+                        {/* Connected Apps */}
+                        <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
+                            <div className="relative">
+                                <p className="font-display text-4xl font-bold text-neon-cyan" style={{ textShadow: '0 0 10px currentColor' }}>
+                                    {connections?.filter(c => c.status === 'connected').length || 0}/6
+                                </p>
+                                <div className="absolute inset-0 bg-neon-cyan/20 blur-lg"></div>
                             </div>
+                            <p className="mt-2 text-sm uppercase tracking-widest text-slate-400 font-display">Apps</p>
+                        </div>
 
-                            {/* Unread Emails */}
-                            <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
-                                <div className="relative">
-                                    <p className="font-display text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">
-                                        {stats.unreadEmails}
-                                    </p>
-                                </div>
-                                <p className="mt-2 text-sm uppercase tracking-widest text-slate-700 dark:text-slate-400 font-display">Emails</p>
+                        {/* Unread Emails */}
+                        <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
+                            <div className="relative">
+                                <p className="font-display text-4xl font-bold text-white">
+                                    {stats.unreadEmails}
+                                </p>
                             </div>
+                            <p className="mt-2 text-sm uppercase tracking-widest text-slate-400 font-display">Emails</p>
+                        </div>
 
-                            {/* Events */}
-                            <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
-                                <div className="relative">
-                                    <p className="font-display text-4xl md:text-5xl font-bold text-neon-pink" style={{ textShadow: '0 0 10px currentColor' }}>
-                                        {stats.todayEvents}
-                                    </p>
-                                    <div className="absolute inset-0 bg-neon-pink/20 blur-lg"></div>
-                                </div>
-                                <p className="mt-2 text-sm uppercase tracking-widest text-slate-700 dark:text-slate-400 font-display">Events</p>
+                        {/* Events */}
+                        <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
+                            <div className="relative">
+                                <p className="font-display text-4xl font-bold text-neon-pink" style={{ textShadow: '0 0 10px currentColor' }}>
+                                    {stats.todayEvents}
+                                </p>
+                                <div className="absolute inset-0 bg-neon-pink/20 blur-lg"></div>
                             </div>
+                            <p className="mt-2 text-sm uppercase tracking-widest text-slate-400 font-display">Events</p>
+                        </div>
 
-                            {/* Todos */}
-                            <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
-                                <div className="relative">
-                                    <p className="font-display text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">
-                                        {stats.todoNotes}
-                                    </p>
-                                </div>
-                                <p className="mt-2 text-sm uppercase tracking-widest text-slate-700 dark:text-slate-400 font-display">Todos</p>
+                        {/* Todos */}
+                        <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
+                            <div className="relative">
+                                <p className="font-display text-4xl font-bold text-white">
+                                    {stats.todoNotes}
+                                </p>
                             </div>
-                        </section>
-
-                        {/* Chat Area */}
-                        <section className="glass-effect rounded-2xl p-1 h-[60vh] min-h-[500px] overflow-hidden flex flex-col">
-                            <ChatPanel />
-                        </section>
+                            <p className="mt-2 text-sm uppercase tracking-widest text-slate-400 font-display">Todos</p>
+                        </div>
                     </div>
 
-                    {/* Right Column: Suggestions */}
-                    <aside className="glass-effect rounded-2xl p-6 md:p-8 lg:h-[calc(60vh+136px)] min-h-[500px]">
-                        <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-6">Try asking:</h3>
-                        <div className="space-y-4">
-                            {[
-                                "What emails do I have?",
-                                "What's on my calendar today?",
-                                "Summarize my unread emails",
-                                "What meetings do I have this week?"
-                            ].map((prompt, i) => (
-                                <div
-                                    key={i}
-                                    className="block p-4 border border-transparent rounded-lg hover:border-neon-cyan/50 bg-background-light/50 dark:bg-surface-dark/50 hover:bg-neon-cyan/10 transition-all duration-300 group cursor-pointer"
-                                >
-                                    <p className="text-slate-700 dark:text-slate-300 group-hover:text-neon-cyan transition-colors">
-                                        {prompt}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </aside>
+                    {/* Right Column: Chat Area */}
+                    <section className="glass-effect rounded-2xl p-1 overflow-hidden flex flex-col h-full">
+                        <ChatPanel />
+                    </section>
                 </div>
             </main>
         </div>
