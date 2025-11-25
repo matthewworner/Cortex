@@ -86,63 +86,113 @@ export default async function DashboardPage() {
     }
 
     return (
-        <div className="min-h-screen bg-background flex flex-col">
-            {/* Navigation */}
-            <nav className="glass-panel border-b border-border">
-                <div className="container mx-auto px-6 py-4">
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                            <Sparkles className="w-6 h-6 text-primary" />
-                            <span className="text-xl font-bold">Matthew's AI</span>
-                        </div>
-                        <div className="flex items-center gap-4">
-                            <span className="text-sm text-muted-foreground">
-                                {displayEmail}
-                            </span>
-                            <form action="/auth/signout" method="post">
-                                <Button variant="ghost" size="sm" type="submit">
-                                    <LogOut className="w-4 h-4 mr-2" />
-                                    Sign Out
-                                </Button>
-                            </form>
-                        </div>
+        <div className="relative min-h-screen w-full overflow-hidden bg-background-light dark:bg-background-dark font-sans text-slate-800 dark:text-slate-300">
+            {/* Background Blobs */}
+            <div className="absolute top-0 left-0 w-96 h-96 bg-neon-cyan/20 dark:bg-neon-cyan/10 rounded-full blur-3xl opacity-50 dark:opacity-30 pointer-events-none"></div>
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-neon-pink/20 dark:bg-neon-pink/10 rounded-full blur-3xl opacity-50 dark:opacity-30 pointer-events-none"></div>
+
+            {/* Header */}
+            <header className="relative z-10 p-6 md:p-8 border-b border-glass-light dark:border-glass-dark">
+                <div className="container mx-auto flex justify-between items-center">
+                    <div className="flex items-center gap-4">
+                        <Sparkles className="text-neon-cyan w-8 h-8 md:w-10 md:h-10" style={{ filter: 'drop-shadow(0 0 8px currentColor)' }} />
+                        <h1 className="font-display text-2xl md:text-3xl font-bold tracking-wider text-slate-900 dark:text-white uppercase">
+                            Matthew's AI
+                        </h1>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <span className="hidden md:inline text-sm text-slate-600 dark:text-slate-400 font-display">
+                            {displayEmail}
+                        </span>
+                        <form action="/auth/signout" method="post">
+                            <button className="flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-neon-cyan dark:hover:text-neon-cyan transition-colors duration-300">
+                                <LogOut className="w-5 h-5" />
+                                <span className="hidden md:inline font-medium">Sign Out</span>
+                            </button>
+                        </form>
                     </div>
                 </div>
-            </nav>
+            </header>
 
-            {/* Main Content - Full Height */}
-            <div className="flex-1 container mx-auto px-6 py-6">
-                <div className="grid lg:grid-cols-[1fr,450px] gap-6 h-full">
-                    {/* Quick Stats - Compact */}
-                    <div className="flex flex-col gap-6">
-                        <div className="glass-panel p-6 rounded-2xl">
-                            <div className="grid grid-cols-4 gap-6">
-                                <div className="text-center">
-                                    <div className="text-3xl font-bold text-primary">{connections?.filter(c => c.status === 'connected').length || 0}/6</div>
-                                    <div className="text-sm text-muted-foreground mt-1">Apps</div>
+            {/* Main Content */}
+            <main className="relative z-10 p-6 md:p-8 container mx-auto">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    {/* Left Column: Stats & Chat */}
+                    <div className="lg:col-span-2 space-y-8">
+                        {/* Stats Grid */}
+                        <section className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            {/* Connected Apps */}
+                            <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
+                                <div className="relative">
+                                    <p className="font-display text-4xl md:text-5xl font-bold text-neon-cyan" style={{ textShadow: '0 0 10px currentColor' }}>
+                                        {connections?.filter(c => c.status === 'connected').length || 0}/6
+                                    </p>
+                                    <div className="absolute inset-0 bg-neon-cyan/20 blur-lg"></div>
                                 </div>
-                                <div className="text-center">
-                                    <div className="text-3xl font-bold text-everforest-blue">{stats.unreadEmails}</div>
-                                    <div className="text-sm text-muted-foreground mt-1">Emails</div>
-                                </div>
-                                <div className="text-center">
-                                    <div className="text-3xl font-bold text-everforest-orange">{stats.todayEvents}</div>
-                                    <div className="text-sm text-muted-foreground mt-1">Events</div>
-                                </div>
-                                <div className="text-center">
-                                    <div className="text-3xl font-bold text-everforest-green">{stats.todoNotes}</div>
-                                    <div className="text-sm text-muted-foreground mt-1">Todos</div>
-                                </div>
+                                <p className="mt-2 text-sm uppercase tracking-widest text-slate-700 dark:text-slate-400 font-display">Apps</p>
                             </div>
-                        </div>
+
+                            {/* Unread Emails */}
+                            <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
+                                <div className="relative">
+                                    <p className="font-display text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">
+                                        {stats.unreadEmails}
+                                    </p>
+                                </div>
+                                <p className="mt-2 text-sm uppercase tracking-widest text-slate-700 dark:text-slate-400 font-display">Emails</p>
+                            </div>
+
+                            {/* Events */}
+                            <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
+                                <div className="relative">
+                                    <p className="font-display text-4xl md:text-5xl font-bold text-neon-pink" style={{ textShadow: '0 0 10px currentColor' }}>
+                                        {stats.todayEvents}
+                                    </p>
+                                    <div className="absolute inset-0 bg-neon-pink/20 blur-lg"></div>
+                                </div>
+                                <p className="mt-2 text-sm uppercase tracking-widest text-slate-700 dark:text-slate-400 font-display">Events</p>
+                            </div>
+
+                            {/* Todos */}
+                            <div className="glass-effect p-6 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300">
+                                <div className="relative">
+                                    <p className="font-display text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">
+                                        {stats.todoNotes}
+                                    </p>
+                                </div>
+                                <p className="mt-2 text-sm uppercase tracking-widest text-slate-700 dark:text-slate-400 font-display">Todos</p>
+                            </div>
+                        </section>
+
+                        {/* Chat Area */}
+                        <section className="glass-effect rounded-2xl p-1 h-[60vh] min-h-[500px] overflow-hidden flex flex-col">
+                            <ChatPanel />
+                        </section>
                     </div>
 
-                    {/* Chat Panel - Full Height */}
-                    <div className="glass-panel rounded-2xl overflow-hidden h-full">
-                        <ChatPanel />
-                    </div>
+                    {/* Right Column: Suggestions */}
+                    <aside className="glass-effect rounded-2xl p-6 md:p-8 lg:h-[calc(60vh+136px)] min-h-[500px]">
+                        <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-6">Try asking:</h3>
+                        <div className="space-y-4">
+                            {[
+                                "What emails do I have?",
+                                "What's on my calendar today?",
+                                "Summarize my unread emails",
+                                "What meetings do I have this week?"
+                            ].map((prompt, i) => (
+                                <div
+                                    key={i}
+                                    className="block p-4 border border-transparent rounded-lg hover:border-neon-cyan/50 bg-background-light/50 dark:bg-surface-dark/50 hover:bg-neon-cyan/10 transition-all duration-300 group cursor-pointer"
+                                >
+                                    <p className="text-slate-700 dark:text-slate-300 group-hover:text-neon-cyan transition-colors">
+                                        {prompt}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </aside>
                 </div>
-            </div>
+            </main>
         </div>
     )
 }

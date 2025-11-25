@@ -44,6 +44,25 @@ const config: Config = {
                     blue: "hsl(var(--everforest-blue))",
                     purple: "hsl(var(--everforest-purple))",
                 },
+                // Stitch Design Colors
+                "neon-cyan": "#00E5FF",
+                "neon-pink": "#FF00E5",
+                "neon-purple": "#7B00FF",
+                "surface-dark": "#172A46",
+                "background-dark": "#0A192F",
+            },
+            fontFamily: {
+                display: ["Orbitron", "sans-serif"],
+                sans: ["Roboto", "sans-serif"], // Overriding default sans
+            },
+            boxShadow: {
+                'glow-primary': '0 0 15px rgba(0, 229, 255, 0.6), 0 0 5px rgba(0, 229, 255, 0.8)',
+                'glow-pink': '0 0 15px rgba(255, 0, 229, 0.6), 0 0 5px rgba(255, 0, 229, 0.8)',
+                'glow-purple': '0 0 15px rgba(123, 0, 255, 0.6), 0 0 5px rgba(123, 0, 255, 0.8)',
+            },
+            borderColor: {
+                'glass-light': 'rgba(255, 255, 255, 0.5)',
+                'glass-dark': 'rgba(0, 229, 255, 0.2)',
             },
             backgroundImage: {
                 'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

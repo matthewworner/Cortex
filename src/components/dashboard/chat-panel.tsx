@@ -2,8 +2,6 @@
 
 import { useState, useRef, useEffect } from "react"
 import { Send, Loader2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 
 interface Message {
     role: "user" | "assistant"
@@ -64,27 +62,18 @@ export function ChatPanel() {
     ]
 
     return (
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col h-full relative">
             {/* Chat Header */}
-            <div className="p-4 border-b border-border">
-                <h2 className="text-lg font-semibold">AI Assistant</h2>
-                <p className="text-xs text-muted-foreground">Ask me about your emails, calendar, and notes</p>
+            <div className="flex-shrink-0 p-6 pb-2">
+                <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">AI Assistant</h2>
+                <p className="text-slate-600 dark:text-slate-400">Ask me about your emails, calendar, and notes.</p>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div className="flex-1 overflow-y-auto p-6 space-y-4">
                 {messages.length === 0 ? (
-                    <div className="space-y-3">
-                        <p className="text-sm text-muted-foreground">Try asking:</p>
-                        {suggestedPrompts.map((prompt, i) => (
-                            <button
-                                key={i}
-                                onClick={() => setInput(prompt)}
-                                className="block w-full text-left p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors text-sm"
-                            >
-                                {prompt}
-                            </button>
-                        ))}
+                    <div className="flex items-center justify-center h-full text-slate-500 dark:text-slate-400 italic">
+                        Ready to help! Ask me anything...
                     </div>
                 ) : (
                     <>
@@ -94,19 +83,19 @@ export function ChatPanel() {
                                 className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                             >
                                 <div
-                                    className={`max-w-[85%] rounded-2xl px-4 py-2 ${msg.role === "user"
-                                            ? "bg-primary text-primary-foreground"
-                                            : "bg-white/10"
+                                    className={`max-w-[85%] rounded-2xl px-5 py-3 shadow-sm ${msg.role === "user"
+                                        ? "bg-neon-cyan text-background-dark font-medium shadow-glow-primary"
+                                        : "bg-background-light/80 dark:bg-surface-dark/80 border border-glass-light dark:border-glass-dark text-slate-800 dark:text-slate-200"
                                         }`}
                                 >
-                                    <div className="text-sm whitespace-pre-wrap">{msg.content}</div>
+                                    <div className="text-sm whitespace-pre-wrap leading-relaxed">{msg.content}</div>
                                 </div>
                             </div>
                         ))}
                         {isLoading && (
                             <div className="flex justify-start">
-                                <div className="bg-white/10 rounded-2xl px-4 py-2">
-                                    <Loader2 className="w-4 h-4 animate-spin" />
+                                <div className="bg-background-light/80 dark:bg-surface-dark/80 border border-glass-light dark:border-glass-dark rounded-2xl px-5 py-3">
+                                    <Loader2 className="w-5 h-5 animate-spin text-neon-cyan" />
                                 </div>
                             </div>
                         )}
@@ -115,19 +104,23 @@ export function ChatPanel() {
                 )}
             </div>
 
-            {/* Input */}
-            <div className="p-4 border-t border-border">
-                <form onSubmit={handleSubmit} className="flex gap-2">
-                    <Input
+            {/* Input Area */}
+            <div className="flex-shrink-0 p-6 pt-2">
+                <form onSubmit={handleSubmit} className="relative">
+                    <input
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="Ask me anything..."
                         disabled={isLoading}
-                        className="flex-1"
+                        className="w-full bg-background-light/70 dark:bg-background-dark/70 border-2 border-glass-light dark:border-glass-dark rounded-xl py-3 pl-4 pr-14 focus:outline-none focus:ring-2 focus:ring-neon-cyan focus:border-neon-cyan transition-all duration-300 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400"
                     />
-                    <Button type="submit" disabled={isLoading || !input.trim()} size="icon">
-                        <Send className="w-4 h-4" />
-                    </Button>
+                    <button
+                        type="submit"
+                        disabled={isLoading || !input.trim()}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-neon-cyan rounded-lg flex items-center justify-center text-background-dark hover:shadow-glow-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                    >
+                        <Send className="w-5 h-5" />
+                    </button>
                 </form>
             </div>
         </div>

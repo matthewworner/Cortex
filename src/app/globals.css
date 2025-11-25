@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -87,26 +90,30 @@
   }
 }
 
-/* Everforest-themed glass panels */
+/* Stitch Design Utilities */
 @layer utilities {
+  .glass-effect {
+    background: rgba(23, 42, 70, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+  }
+
+  .dark .glass-effect {
+    background: rgba(23, 42, 70, 0.2);
+    border-color: rgba(0, 229, 255, 0.2);
+  }
+
+  .light .glass-effect {
+    background: rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Keep existing glass classes for compatibility */
   .glass-panel {
     background: rgba(244, 240, 217, 0.7);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid hsl(var(--border));
-  }
-
-  .glass {
-    background: rgba(253, 246, 227, 0.6);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid hsl(var(--border));
-  }
-
-  .glass-dark {
-    background: rgba(45, 53, 59, 0.7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 }
