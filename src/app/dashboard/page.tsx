@@ -30,7 +30,11 @@ export default async function DashboardPage() {
         .single()
 
     // Fallback to auth user if profile doesn't exist
-    const displayName = userData?.full_name || user?.email?.split('@')[0] || 'there'
+    const emailUsername = user?.email?.split('@')[0] || ''
+    const capitalizedName = emailUsername.split('.').map(part =>
+        part.charAt(0).toUpperCase() + part.slice(1)
+    ).join(' ')
+    const displayName = userData?.full_name || capitalizedName || 'there'
     const displayEmail = userData?.email || user?.email
 
     // Check which integrations are configured
