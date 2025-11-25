@@ -47,7 +47,7 @@ export function ConnectionsDropdown({
 
             {/* Connections Dropdown */}
             <div
-                className={`absolute top-full right-0 mt-2 w-80 lg:w-96 bg-[#10182c]/95 backdrop-blur-xl border border-[#2c3b5a] rounded-xl p-4 shadow-2xl shadow-black/30 transition-all duration-300 z-50 ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+                className={`absolute top-full right-0 mt-2 w-80 lg:w-96 bg-[#10182c]/95 backdrop-blur-xl border border-[#2c3b5a] rounded-xl p-4 shadow-2xl shadow-black/30 transition-all duration-300 z-[9999] ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
                     }`}
             >
                 <h3 className="font-display text-lg font-bold text-white mb-1">Neural Connections</h3>
@@ -68,8 +68,8 @@ export function ConnectionsDropdown({
                                 <p className="text-xs text-slate-400">{conn.description}</p>
                             </div>
                             <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${conn.status === 'connected'
-                                    ? 'text-neon-cyan bg-neon-cyan/20'
-                                    : 'text-slate-400 bg-[#2c3b5a]'
+                                ? 'text-neon-cyan bg-neon-cyan/20'
+                                : 'text-slate-400 bg-[#2c3b5a]'
                                 }`}>
                                 {conn.status === 'connected' ? 'ACTIVE' : 'OFFLINE'}
                             </span>
