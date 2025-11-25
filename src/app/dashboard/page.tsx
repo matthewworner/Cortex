@@ -1,9 +1,8 @@
 import { createServerClient } from "@supabase/ssr"
 import { cookies } from "next/headers"
-import { Sparkles, LogOut } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Sparkles, LogOut, Mail, Calendar, CheckSquare, Settings } from "lucide-react"
 import { ChatPanel } from "@/components/dashboard/chat-panel"
-import { ConnectionsModal } from "@/components/dashboard/connections-modal"
+import { NudgesPanel } from "@/components/dashboard/nudges-panel"
 
 export default async function DashboardPage() {
     // Get authenticated user
@@ -43,12 +42,14 @@ export default async function DashboardPage() {
 
     // Build connection status
     const connections = [
-        { app_type: 'apple_mail', status: hasICloud ? 'connected' : 'disconnected' },
-        { app_type: 'apple_calendar', status: hasICloud ? 'connected' : 'disconnected' },
-        { app_type: 'bear', status: hasBear ? 'connected' : 'disconnected' },
-        { app_type: 'cursor', status: 'connected' },
-        { app_type: 'antigravity', status: 'connected' },
+        { app_type: 'apple_mail', name: 'iCloud Mail', status: hasICloud ? 'connected' : 'disconnected', description: 'Read and summarize' },
+        { app_type: 'apple_calendar', name: 'iCloud Calendar', status: hasICloud ? 'connected' : 'disconnected', description: 'Manage schedule' },
+        { app_type: 'bear', name: 'Bear Notes', status: hasBear ? 'connected' : 'disconnected', description: 'Access notes' },
+        { app_type: 'cursor', name: 'Cursor', status: 'connected', description: 'Codebase context' },
+        { app_type: 'antigravity', name: 'Antigravity', status: 'connected', description: 'Agent capabilities' },
     ]
+
+    const activeConnections = connections.filter(c => c.status === 'connected').length
 
     // Fetch real stats from integrations
     let stats = {
@@ -89,82 +90,118 @@ export default async function DashboardPage() {
     }
 
     return (
-        <div className="relative min-h-screen w-full overflow-hidden bg-[#0A192F] font-sans text-slate-300">
-            {/* Background Blobs */}
+        <div className="min-h-screen flex flex-col p-4 sm:p-6 lg:p-8 bg-[#0a0f1f] text-slate-300 relative">
+            {/* Background gradient blobs */}
             <div className="absolute top-0 left-0 w-96 h-96 bg-neon-cyan/10 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-neon-pink/10 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
 
             {/* Header */}
-            <header className="relative z-10 p-6 border-b border-glass-dark">
-                <div className="container mx-auto flex justify-between items-center">
-                    <div className="flex items-center gap-4">
-                        <Sparkles className="text-neon-cyan w-8 h-8" style={{ filter: 'drop-shadow(0 0 8px currentColor)' }} />
-                        <h1 className="font-display text-2xl font-bold tracking-wider text-white uppercase">
-                            Matthew's AI
-                        </h1>
-                    </div>
-                    <div className="flex items-center gap-4">
-                        <span className="hidden md:inline text-sm text-slate-400 font-display">
-                            {displayEmail}
-                        </span>
-                        <form action="/auth/signout" method="post">
-                            <button className="flex items-center gap-2 text-slate-300 hover:text-neon-cyan transition-colors duration-300">
-                                <LogOut className="w-5 h-5" />
-                                <span className="hidden md:inline font-medium">Sign Out</span>
-                            </button>
-                        </form>
-                    </div>
+            <header className="flex justify-between items-center mb-6 relative z-10">
+                <div className="flex items-center gap-3">
+                    <Sparkles className="text-neon-cyan w-8 h-8" style={{ filter: 'drop-shadow(0 0 8px currentColor)' }} />
+                    <h1 className="font-display text-2xl font-bold text-white tracking-wider">AI Engine</h1>
                 </div>
-            </header>
-
-            {/* Main Content */}
-            <main className="relative z-10 p-6 container mx-auto h-[calc(100vh-88px)]">
-                <div className="grid grid-cols-1 lg:grid-cols-[220px,1fr] gap-6 h-full">
-                    {/* Left Column: Stats & Connections */}
-                    <div className="flex flex-col gap-4">
-                        {/* Connections Button */}
-                        <ConnectionsModal initialConnections={connections} />
-
-                        {/* Stats Cards - Compact Vertical Stack */}
-                        <div className="space-y-4 flex-1 overflow-y-auto pr-2 custom-scrollbar">
-                            {/* Unread Emails */}
-                            <div className="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300 min-h-[120px]">
-                                <div className="relative">
-                                    <p className="font-display text-3xl font-bold text-white">
-                                        {stats.unreadEmails}
-                                    </p>
-                                </div>
-                                <p className="mt-2 text-xs uppercase tracking-widest text-slate-400 font-display">Emails</p>
+                <div className="flex items-center gap-4">
+                    {/* System Status & Connections */}
+                    <div className="relative group">
+                        <div className="flex items-center gap-3 border border-[#2c3b5a] bg-[#10182c]/30 backdrop-blur-sm px-3 py-2 rounded-lg shadow-md">
+                            {/* System Status */}
+                            <div className="flex items-center gap-2" title="System Status: Operational">
+                                <span className="relative flex h-2 w-2">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                                </span>
+                                <span className="text-sm font-medium text-slate-300 hidden sm:inline">System OK</span>
                             </div>
-
-                            {/* Events */}
-                            <div className="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300 min-h-[120px]">
-                                <div className="relative">
-                                    <p className="font-display text-3xl font-bold text-neon-pink" style={{ textShadow: '0 0 10px currentColor' }}>
-                                        {stats.todayEvents}
-                                    </p>
-                                    <div className="absolute inset-0 bg-neon-pink/20 blur-lg"></div>
-                                </div>
-                                <p className="mt-2 text-xs uppercase tracking-widest text-slate-400 font-display">Events</p>
-                            </div>
-
-                            {/* Todos */}
-                            <div className="glass-effect p-4 rounded-2xl text-center flex flex-col items-center justify-center transform hover:-translate-y-1 transition-transform duration-300 min-h-[120px]">
-                                <div className="relative">
-                                    <p className="font-display text-3xl font-bold text-white">
-                                        {stats.todoNotes}
-                                    </p>
-                                </div>
-                                <p className="mt-2 text-xs uppercase tracking-widest text-slate-400 font-display">Todos</p>
+                            <div className="h-4 w-px bg-[#2c3b5a]"></div>
+                            {/* Connections */}
+                            <button className="flex items-center gap-2 text-slate-400 hover:text-neon-cyan transition-colors" title="Neural Connections">
+                                <Settings className="text-neon-cyan w-5 h-5" />
+                                <span className="text-sm font-medium text-slate-300 hidden sm:inline">{activeConnections}/5 Active</span>
+                            </button>
+                        </div>
+                        {/* Connections Dropdown */}
+                        <div className="absolute top-full right-0 mt-2 w-80 lg:w-96 bg-[#10182c]/95 backdrop-blur-xl border border-[#2c3b5a] rounded-xl p-4 shadow-2xl shadow-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none group-hover:pointer-events-auto z-50">
+                            <h3 className="font-display text-lg font-bold text-white mb-1">Neural Connections</h3>
+                            <p className="text-slate-400 text-sm mb-4">Manage the data sources and capabilities.</p>
+                            <div className="space-y-3">
+                                {connections.map((conn) => (
+                                    <div key={conn.app_type} className="flex items-center p-3 bg-[#0a0f1f]/70 border border-[#2c3b5a] rounded-lg">
+                                        <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center mr-3 ${conn.status === 'connected' ? 'bg-green-900/50' : 'bg-gray-700/50'
+                                            }`}>
+                                            {conn.status === 'connected' ? (
+                                                <CheckSquare className="text-green-500 w-4 h-4" />
+                                            ) : (
+                                                <span className="text-gray-400 text-lg">×</span>
+                                            )}
+                                        </div>
+                                        <div className="flex-grow">
+                                            <p className="font-medium text-white text-sm">{conn.name}</p>
+                                            <p className="text-xs text-slate-400">{conn.description}</p>
+                                        </div>
+                                        <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${conn.status === 'connected'
+                                                ? 'text-neon-cyan bg-neon-cyan/20'
+                                                : 'text-slate-400 bg-[#2c3b5a]'
+                                            }`}>
+                                            {conn.status === 'connected' ? 'ACTIVE' : 'OFFLINE'}
+                                        </span>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </div>
-
-                    {/* Right Column: Chat Area */}
-                    <section className="glass-effect rounded-2xl p-1 overflow-hidden flex flex-col h-full">
-                        <ChatPanel />
-                    </section>
+                    {/* Sign Out */}
+                    <form action="/auth/signout" method="post">
+                        <button className="flex items-center gap-2 text-slate-400 hover:text-neon-cyan transition-colors">
+                            <LogOut className="w-5 h-5" />
+                            <span className="hidden sm:inline">Sign Out</span>
+                        </button>
+                    </form>
                 </div>
+            </header>
+
+            {/* Navigation Tabs */}
+            <nav className="mb-8 relative z-10">
+                <ul className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-4">
+                    <li>
+                        <a className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10182c]/50 hover:bg-[#10182c] transition-colors border border-[#2c3b5a]" href="#">
+                            <Settings className="w-4 h-4" />
+                            <span>Connections</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10182c]/50 hover:bg-[#10182c] transition-colors border border-[#2c3b5a]" href="#">
+                            <Mail className="w-4 h-4" />
+                            <span>Emails</span>
+                            <span className="ml-1 text-xs font-bold bg-[#2c3b5a] text-slate-300 px-2 py-0.5 rounded-full">{stats.unreadEmails}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a className="relative flex items-center gap-2 px-4 py-2 rounded-lg bg-neon-cyan/10 text-neon-cyan font-medium border border-neon-cyan/30 shadow-glow-primary" href="#">
+                            <Calendar className="w-4 h-4" />
+                            <span className="font-bold">Events</span>
+                            <span className="ml-1 text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-fuchsia-500 px-2 py-0.5 rounded-full shadow-glow-pink">{stats.todayEvents}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10182c]/50 hover:bg-[#10182c] transition-colors border border-[#2c3b5a]" href="#">
+                            <CheckSquare className="w-4 h-4" />
+                            <span>Todos</span>
+                            <span className="ml-1 text-xs font-bold bg-[#2c3b5a] text-slate-300 px-2 py-0.5 rounded-full">{stats.todoNotes}</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            {/* Main Content */}
+            <main className="flex-grow grid grid-cols-1 lg:grid-cols-3 gap-8 relative z-10">
+                {/* Chat Area */}
+                <div className="lg:col-span-2 flex flex-col bg-[#10182c] border border-[#2c3b5a] rounded-xl p-6 relative shadow-lg overflow-hidden">
+                    <ChatPanel />
+                </div>
+
+                {/* Nudges & Alerts */}
+                <NudgesPanel />
             </main>
         </div>
     )

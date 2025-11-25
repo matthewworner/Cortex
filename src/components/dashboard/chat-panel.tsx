@@ -62,21 +62,25 @@ export function ChatPanel() {
     ]
 
     return (
-        <div className="flex flex-col h-full relative">
-            {/* Chat Header */}
-            <div className="flex-shrink-0 p-6 pb-2">
-                <h2 className="font-display text-2xl font-bold text-white">AI Assistant</h2>
-                <p className="text-slate-400">Ask me about your emails, calendar, and notes.</p>
+        <>
+            {/* Background grid effect */}
+            <div className="absolute inset-0 bg-grid-slate-700/[0.05] bg-[bottom_1px_center]" style={{ maskImage: 'linear-gradient(to bottom, transparent, black)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, black)' }}></div>
+            <div className="absolute inset-0 rounded-xl pointer-events-none border border-black/5"></div>
+
+            {/* Header */}
+            <div className="z-10 flex justify-between items-start mb-4">
+                <div>
+                    <h2 className="font-display text-2xl font-bold text-white">AI Engine</h2>
+                    <p className="text-slate-400 mt-1">Ask me about your emails, calendar, and notes.</p>
+                </div>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+            <div className="flex-grow flex items-center justify-center text-center my-8 z-10 overflow-y-auto">
                 {messages.length === 0 ? (
-                    <div className="flex items-center justify-center h-full text-slate-400 italic">
-                        Ready to help! Ask me anything...
-                    </div>
+                    <p className="text-slate-400">Ready to help! Ask me anything...</p>
                 ) : (
-                    <>
+                    <div className="w-full space-y-4">
                         {messages.map((msg, i) => (
                             <div
                                 key={i}
@@ -85,7 +89,7 @@ export function ChatPanel() {
                                 <div
                                     className={`max-w-[85%] rounded-2xl px-5 py-3 shadow-sm ${msg.role === "user"
                                             ? "bg-neon-cyan text-background-dark font-medium shadow-glow-primary"
-                                            : "bg-surface-dark/80 border border-glass-dark text-slate-200"
+                                            : "bg-[#0a0f1f]/80 border border-[#2c3b5a] text-slate-200"
                                         }`}
                                 >
                                     <div className="text-sm whitespace-pre-wrap leading-relaxed">{msg.content}</div>
@@ -94,35 +98,35 @@ export function ChatPanel() {
                         ))}
                         {isLoading && (
                             <div className="flex justify-start">
-                                <div className="bg-surface-dark/80 border border-glass-dark rounded-2xl px-5 py-3">
+                                <div className="bg-[#0a0f1f]/80 border border-[#2c3b5a] rounded-2xl px-5 py-3">
                                     <Loader2 className="w-5 h-5 animate-spin text-neon-cyan" />
                                 </div>
                             </div>
                         )}
                         <div ref={messagesEndRef} />
-                    </>
+                    </div>
                 )}
             </div>
 
             {/* Input Area */}
-            <div className="flex-shrink-0 p-6 pt-2">
+            <div className="mt-auto relative z-10">
                 <form onSubmit={handleSubmit} className="relative">
                     <input
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
-                        placeholder="Ask me anything..."
+                        placeholder="AI Engine - Ask me about your emails, calendar, and notes."
                         disabled={isLoading}
-                        className="w-full bg-background-dark/70 border-2 border-glass-dark rounded-xl py-3 pl-4 pr-14 focus:outline-none focus:ring-2 focus:ring-neon-cyan focus:border-neon-cyan transition-all duration-300 text-white placeholder-slate-400"
+                        className="w-full pl-4 pr-12 py-3 bg-[#0a0f1f] border border-[#2c3b5a] rounded-lg focus:ring-2 focus:ring-neon-cyan focus:border-neon-cyan transition-all placeholder:text-slate-400 text-white"
                     />
                     <button
                         type="submit"
                         disabled={isLoading || !input.trim()}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-neon-cyan rounded-lg flex items-center justify-center text-background-dark hover:shadow-glow-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-md bg-neon-cyan text-white hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                         <Send className="w-5 h-5" />
                     </button>
                 </form>
             </div>
-        </div>
+        </>
     )
 }
