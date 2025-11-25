@@ -25,8 +25,11 @@ export async function POST(request: NextRequest) {
             { role: "user" as const, content: message },
         ]
 
-        // TODO: Gather context from connected apps (emails, calendar, etc.)
-        const context = "No app connections yet. This is a demo mode."
+        // Gather context from connected apps (emails, calendar, notes)
+        const { buildContext } = await import("@/lib/ai/context-builder")
+        const context = await buildContext("user-id") // TODO: Get real user ID from auth
+
+        console.log("📧 Context built for AI:", context.substring(0, 200) + "...")
 
         // Get response from AI
         const response = await chatWithAI(messages, context)
