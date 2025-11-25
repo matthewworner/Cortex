@@ -67,14 +67,6 @@ export function ChatPanel() {
             <div className="absolute inset-0 bg-grid-slate-700/[0.05] bg-[bottom_1px_center]" style={{ maskImage: 'linear-gradient(to bottom, transparent, black)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, black)' }}></div>
             <div className="absolute inset-0 rounded-xl pointer-events-none border border-black/5"></div>
 
-            {/* Header */}
-            <div className="z-10 flex justify-between items-start mb-4">
-                <div>
-                    <h2 className="font-display text-2xl font-bold text-white">AI Engine</h2>
-                    <p className="text-slate-400 mt-1">Ask me about your emails, calendar, and notes.</p>
-                </div>
-            </div>
-
             {/* Messages */}
             <div className="flex-grow flex items-center justify-center text-center my-8 z-10 overflow-y-auto">
                 {messages.length === 0 ? (
@@ -114,7 +106,7 @@ export function ChatPanel() {
                     <input
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
-                        placeholder="AI Engine - Ask me about your emails, calendar, and notes."
+                        placeholder="Ask me anything..."
                         disabled={isLoading}
                         className="w-full pl-4 pr-12 py-3 bg-[#0a0f1f] border border-[#2c3b5a] rounded-lg focus:ring-2 focus:ring-neon-cyan focus:border-neon-cyan transition-all placeholder:text-slate-400 text-white"
                     />
