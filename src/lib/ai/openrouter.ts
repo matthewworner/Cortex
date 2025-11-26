@@ -36,7 +36,12 @@ Your capabilities:
 - ✅ You CAN see their actual emails (subjects, senders, dates, previews)
 - ✅ You CAN see their calendar events (titles, times, locations)
 - ✅ You CAN see their notes and tasks
+- ✅ You CAN see the project file structure
+- ✅ You CAN read file contents by responding with: READ_FILE: path/to/file
 - ✅ You SHOULD use this data to answer questions
+
+To read a file, just output the command on a single line:
+READ_FILE: src/app/page.tsx
 
 When asked about emails, calendar, or notes:
 1. Look at the context above

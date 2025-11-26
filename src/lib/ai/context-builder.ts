@@ -5,6 +5,7 @@
 import { getBearIntegration, type BearNote } from '../integrations/bear'
 import { getICloudMail } from '../integrations/icloud-mail'
 import { getICloudCalendar } from '../integrations/icloud-calendar'
+import { getProjectStructure, formatStructure, type FileNode } from '../integrations/cursor'
 
 export interface AppContext {
     emails?: {
@@ -41,6 +42,10 @@ export interface AppContext {
             modified: string
         }>
     }
+    codebase?: {
+        structure: FileNode[]
+        formatted: string
+    }
     browser?: {
         context: "personal" | "work"
         recentPages?: Array<{
@@ -56,7 +61,8 @@ export async function buildContext(userId: string): Promise<string> {
         emails: { recent: [] },
         calendar: { upcomingEvents: [] },
         tasks: { todos: [] },
-        files: { recent: [] }
+        files: { recent: [] },
+        codebase: { structure: [], formatted: '' }
     }
 
     // Check which integrations are available
@@ -66,6 +72,20 @@ export async function buildContext(userId: string): Promise<string> {
     // Fetch data from all available integrations in parallel
     try {
         const promises: Promise<any>[] = []
+
+        // Cursor / Codebase Context (Always available in local dev)
+        promises.push(
+            (async () => {
+                try {
+                    const structure = getProjectStructure(process.cwd(), 0, 2) // Depth 2 to keep it manageable
+                    const formatted = formatStructure(structure)
+                    context.codebase = { structure, formatted }
+                    console.log(`✅ Fetched codebase structure (${structure.length} root items)`)
+                } catch (error) {
+                    console.warn('⚠️ Cursor integration failed:', error)
+                }
+            })()
+        )
 
         // iCloud Mail
         if (hasICloudCreds) {
@@ -157,6 +177,14 @@ export async function buildContext(userId: string): Promise<string> {
     // Format context for Claude
     let contextString = "# User's Current Context\n\n"
 
+    // Codebase context
+    if (context.codebase && context.codebase.formatted) {
+        contextString += `## 💻 Codebase Structure (Cursor Integration)\n`
+        contextString += `Current working directory: ${process.cwd()}\n`
+        contextString += "```\n" + context.codebase.formatted + "```\n\n"
+        contextString += "You have access to the project structure above. You can answer questions about where files are located.\n\n"
+    }
+
     // Email context
     if (context.emails && context.emails.recent.length > 0) {
         contextString += `## 📧 Unread Emails (${context.emails.recent.length})\n\n`
@@ -222,7 +250,8 @@ export async function buildContext(userId: string): Promise<string> {
         !context.calendar?.upcomingEvents.length &&
         !context.tasks?.todos.length &&
         !context.notes?.today?.length &&
-        !context.notes?.todos?.length) {
+        !context.notes?.todos?.length &&
+        !context.codebase?.structure.length) {
 
         contextString += "## ⚠️ No Data Available\n\n"
 
