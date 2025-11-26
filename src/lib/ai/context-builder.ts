@@ -6,6 +6,7 @@ import { getBearIntegration, type BearNote } from '../integrations/bear'
 import { getICloudMail } from '../integrations/icloud-mail'
 import { getICloudCalendar } from '../integrations/icloud-calendar'
 import { getProjectStructure, formatStructure, type FileNode } from '../integrations/cursor'
+import { getLatestMission, type Mission } from '../integrations/missions'
 
 export interface AppContext {
     emails?: {
@@ -46,6 +47,9 @@ export interface AppContext {
         structure: FileNode[]
         formatted: string
     }
+    agent?: {
+        latestMission: Mission | null
+    }
     browser?: {
         context: "personal" | "work"
         recentPages?: Array<{
@@ -62,7 +66,8 @@ export async function buildContext(userId: string): Promise<string> {
         calendar: { upcomingEvents: [] },
         tasks: { todos: [] },
         files: { recent: [] },
-        codebase: { structure: [], formatted: '' }
+        codebase: { structure: [], formatted: '' },
+        agent: { latestMission: null }
     }
 
     // Check which integrations are available
@@ -72,6 +77,20 @@ export async function buildContext(userId: string): Promise<string> {
     // Fetch data from all available integrations in parallel
     try {
         const promises: Promise<any>[] = []
+
+        // Antigravity / Agent Context
+        promises.push(
+            (async () => {
+                try {
+                    // TODO: Use real user ID
+                    const mission = await getLatestMission('00000000-0000-0000-0000-000000000000')
+                    context.agent = { latestMission: mission }
+                    if (mission) console.log(`✅ Fetched latest mission: ${mission.title} (${mission.status})`)
+                } catch (error) {
+                    console.warn('⚠️ Antigravity integration failed:', error)
+                }
+            })()
+        )
 
         // Cursor / Codebase Context (Always available in local dev)
         promises.push(
@@ -177,6 +196,17 @@ export async function buildContext(userId: string): Promise<string> {
     // Format context for Claude
     let contextString = "# User's Current Context\n\n"
 
+    // Agent context
+    if (context.agent && context.agent.latestMission) {
+        const m = context.agent.latestMission
+        contextString += `## 🚀 Antigravity Agent Status\n`
+        contextString += `Latest Mission: **${m.title}**\n`
+        contextString += `Status: ${m.status.toUpperCase()}\n`
+        contextString += `Description: ${m.description}\n`
+        if (m.result) contextString += `Result: ${m.result}\n`
+        contextString += `\n`
+    }
+
     // Codebase context
     if (context.codebase && context.codebase.formatted) {
         contextString += `## 💻 Codebase Structure (Cursor Integration)\n`
@@ -251,7 +281,8 @@ export async function buildContext(userId: string): Promise<string> {
         !context.tasks?.todos.length &&
         !context.notes?.today?.length &&
         !context.notes?.todos?.length &&
-        !context.codebase?.structure.length) {
+        !context.codebase?.structure.length &&
+        !context.agent?.latestMission) {
 
         contextString += "## ⚠️ No Data Available\n\n"
 
