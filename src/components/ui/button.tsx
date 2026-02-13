@@ -1,3 +1,5 @@
+'use client'
+
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -19,6 +21,7 @@ const buttonVariants = cva(
                 ghost: "hover:bg-accent hover:text-accent-foreground",
                 link: "text-primary underline-offset-4 hover:underline",
                 glass: "glass dark:glass-dark text-white hover:bg-white/20 border-white/30",
+                success: "bg-green-500 text-white shadow-lg animate-success-glow",
             },
             size: {
                 default: "h-10 px-4 py-2",
@@ -43,12 +46,32 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ({ className, variant, size, asChild = false, ...props }, ref) => {
         const Comp = asChild ? Slot : "button"
+        const { children, ...restProps } = props
         return (
             <Comp
                 className={cn(buttonVariants({ variant, size, className }))}
                 ref={ref}
-                {...props}
-            />
+                {...restProps}
+            >
+                {variant === 'success' ? (
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="animate-checkmark-draw"
+                        style={{ strokeDasharray: 24, strokeDashoffset: 24 }}
+                    >
+                        <path d="M20 6L9 17l-5-5" />
+                    </svg>
+                ) : (
+                    children
+                )}
+            </Comp>
         )
     }
 )

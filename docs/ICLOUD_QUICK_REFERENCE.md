@@ -145,7 +145,7 @@ const calendars = await calendar.listCalendars()
 Add to `.env.local`:
 ```bash
 ICLOUD_EMAIL=your-email@me.com
-ICLOUD_APP_PASSWORD=koyf-nsrn-crez-awld
+ICLOUD_APP_PASSWORD=your-app-specific-password-here
 ```
 
 ### 2. Import in Your Code
@@ -321,4 +321,4 @@ interface CalendarEvent {
 
 ---
 
-**Documentation**: See `ICLOUD_INTEGRATION_SUMMARY.md` (same folder) for full details
+**Documentation**: See `ICLOUD_SETUP.md` for setup instructions

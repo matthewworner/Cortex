@@ -19,8 +19,8 @@ Since `.env.local` is gitignored (for security), please add these lines manually
 # Add these lines at the end:
 
 # iCloud Integration (App-Specific Password)
-ICLOUD_EMAIL=your-actual-email@me.com
-ICLOUD_APP_PASSWORD=koyf-nsrn-crez-awld
+ICLOUD_EMAIL=your-email@me.com
+ICLOUD_APP_PASSWORD=your-app-specific-password-here
 ```
 
 **Replace** `your-actual-email@me.com` with your actual @me.com email address.
@@ -34,7 +34,7 @@ cat >> .env.local << 'EOF'
 
 # iCloud Integration
 ICLOUD_EMAIL=your-email@me.com
-ICLOUD_APP_PASSWORD=koyf-nsrn-crez-awld
+ICLOUD_APP_PASSWORD=your-app-specific-password-here
 EOF
 ```
 

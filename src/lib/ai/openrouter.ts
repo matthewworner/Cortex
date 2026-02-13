@@ -7,7 +7,7 @@
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || ""
 const DEFAULT_MODEL = process.env.OPENROUTER_MODEL || "deepseek/deepseek-chat" // Super cheap!
 
-interface Message {
+export interface Message {
     role: "user" | "assistant" | "system"
     content: string
 }
@@ -74,7 +74,7 @@ Be encouraging and helpful.`
             "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
             "Content-Type": "application/json",
             "HTTP-Referer": process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
-            "X-Title": "Matthew's AI"
+            "X-Title": "Cortex AI"
         },
         body: JSON.stringify({
             model: DEFAULT_MODEL,

@@ -3,7 +3,7 @@ import { chatWithAI } from "@/lib/ai/openrouter"
 
 export async function POST(request: NextRequest) {
     try {
-        const { message, history } = await request.json()
+        const { message, history, conversationId } = await request.json()
 
         if (!message || typeof message !== "string") {
             return NextResponse.json(
@@ -19,6 +19,42 @@ export async function POST(request: NextRequest) {
             })
         }
 
+        // Get current user and setup conversation
+        const { createClient } = await import("@/lib/supabase/server")
+        const supabase = await createClient()
+        const { data: { user }, error: userError } = await supabase.auth.getUser()
+
+        let currentConversationId = conversationId
+
+        if (!currentConversationId) {
+            // Create new conversation
+            const { data: newConversation, error: convError } = await supabase
+                .from('conversations')
+                .insert({
+                    user_id: user?.id || 'anonymous',
+                    title: message.substring(0, 50) + (message.length > 50 ? '...' : '')
+                })
+                .select()
+                .single()
+
+            if (convError) {
+                console.error('Error creating conversation:', convError)
+            } else {
+                currentConversationId = newConversation.id
+            }
+        }
+
+        // Save user message to database
+        if (currentConversationId && user) {
+            await supabase
+                .from('messages')
+                .insert({
+                    conversation_id: currentConversationId,
+                    role: 'user',
+                    content: message
+                })
+        }
+
         // Build message history
         const messages = [
             ...(history || []),
@@ -27,7 +63,7 @@ export async function POST(request: NextRequest) {
 
         // Gather context from connected apps (emails, calendar, notes, codebase)
         const { buildContext } = await import("@/lib/ai/context-builder")
-        const context = await buildContext("user-id") // TODO: Get real user ID from auth
+        const context = await buildContext(user?.id || "anonymous")
 
         console.log("📧 Context built for AI:", context.substring(0, 200) + "...")
 
@@ -98,7 +134,27 @@ export async function POST(request: NextRequest) {
             }
         }
 
-        return NextResponse.json({ response })
+        // Save AI response to database
+        if (currentConversationId && user) {
+            await supabase
+                .from('messages')
+                .insert({
+                    conversation_id: currentConversationId,
+                    role: 'assistant',
+                    content: response
+                })
+
+            // Update conversation timestamp
+            await supabase
+                .from('conversations')
+                .update({ updated_at: new Date().toISOString() })
+                .eq('id', currentConversationId)
+        }
+
+        return NextResponse.json({
+            response,
+            conversationId: currentConversationId
+        })
     } catch (error) {
         console.error("Chat API error:", error)
         return NextResponse.json(

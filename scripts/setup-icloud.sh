@@ -23,12 +23,12 @@ fi
 echo "" >> .env.local
 echo "# iCloud Integration (App-Specific Password)" >> .env.local
 echo "# Added: $(date)" >> .env.local
-echo "ICLOUD_EMAIL=matthew.worner@me.com" >> .env.local
-echo "ICLOUD_APP_PASSWORD=koyf-nsrn-crez-awld" >> .env.local
+echo "ICLOUD_EMAIL=your-email@me.com" >> .env.local
+echo "ICLOUD_APP_PASSWORD=your-app-specific-password-here" >> .env.local
 
 echo "✅ iCloud credentials added to .env.local"
 echo ""
-echo "📧 Email: matthew.worner@me.com"
+echo "📧 Email: your-email@me.com"
 echo "🔑 Password: ****-****-****-****"
 echo ""
 echo "⚠️  IMPORTANT SECURITY REMINDERS:"

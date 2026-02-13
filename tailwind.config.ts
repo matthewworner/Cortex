@@ -71,11 +71,21 @@ const config: Config = {
             animation: {
                 'float': 'float 6s ease-in-out infinite',
                 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                'checkmark-draw': 'checkmark-draw 0.4s ease-out forwards',
+                'success-glow': 'success-glow 0.8s ease-out forwards',
             },
             keyframes: {
                 float: {
                     '0%, 100%': { transform: 'translateY(0px)' },
                     '50%': { transform: 'translateY(-20px)' },
+                },
+                'checkmark-draw': {
+                    '0%': { 'stroke-dashoffset': '24' },
+                    '100%': { 'stroke-dashoffset': '0' },
+                },
+                'success-glow': {
+                    '0%': { boxShadow: '0 0 0 0 rgba(34, 197, 94, 0.7)' },
+                    '100%': { boxShadow: '0 0 0 20px rgba(34, 197, 94, 0)' },
                 },
             },
         },

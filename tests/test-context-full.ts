@@ -1,0 +1,32 @@
+import { buildContext } from '../src/lib/ai/context-builder'
+
+console.log('🧠 Testing Full Context Builder...\n')
+console.log('This will test:')
+console.log('- Bear DB integration')
+console.log('- Universal File Access')
+console.log('- iCloud Mail/Calendar (if configured)')
+console.log('- Context string generation\n')
+console.log('---\n')
+
+async function test() {
+    const startTime = Date.now()
+
+    try {
+        const context = await buildContext('test-user')
+        const endTime = Date.now()
+
+        console.log('\n---\n')
+        console.log(`✅ Context built successfully in ${endTime - startTime}ms\n`)
+        console.log('📊 Context Length:', context.length, 'characters\n')
+        console.log('📄 Context Preview (first 1000 chars):\n')
+        console.log(context.substring(0, 1000))
+        console.log('\n...\n')
+        console.log('📄 Context Preview (last 500 chars):\n')
+        console.log(context.substring(context.length - 500))
+
+    } catch (error) {
+        console.error('❌ Context Builder FAILED:', error)
+    }
+}
+
+test()

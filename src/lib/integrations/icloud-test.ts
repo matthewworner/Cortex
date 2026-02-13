@@ -98,7 +98,7 @@ export async function testICloudCalendar() {
  * Run all tests
  */
 export async function runAllTests() {
-    console.log('\n🚀 Testing iCloud Integration for matthew.worner@me.com\n')
+    console.log('\n🚀 Testing iCloud Integration for your-email@me.com\n')
     console.log('='.repeat(60))
 
     const mailResult = await testICloudMail()
