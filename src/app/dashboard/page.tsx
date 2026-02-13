@@ -149,25 +149,25 @@ export default async function DashboardPage() {
     console.log('Dashboard page: Render complete')
 
     return (
-        <div className="min-h-screen flex flex-col p-4 sm:p-6 lg:p-8 bg-[#0a0f1f] text-slate-300 relative">
-            {/* Background gradient blobs */}
-            <div className="absolute top-0 left-0 w-96 h-96 bg-neon-cyan/10 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-neon-pink/10 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
+        <div className="min-h-screen flex flex-col p-4 sm:p-6 lg:p-8 bg-background text-foreground relative">
+            {/* Subtle background gradient */}
+            <div className="absolute top-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
 
             {/* Header */}
             <header className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4 relative z-10">
                 <div className="flex items-center gap-3 w-full sm:w-auto">
-                    <Sparkles className="text-neon-cyan w-8 h-8" style={{ filter: 'drop-shadow(0 0 8px currentColor)' }} />
-                    <h1 className="font-display text-2xl font-bold text-white tracking-wider">AI Engine</h1>
+                    <Sparkles className="text-primary w-8 h-8" />
+                    <h1 className="font-display text-2xl font-bold text-foreground tracking-wider">AI Engine</h1>
                 </div>
                 <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
                     {/* Cortex Button */}
                     <Link
                         href="/cortex"
-                        className="group flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-gradient-to-r from-neon-cyan/20 to-neon-purple/20 border border-neon-cyan/40 hover:border-neon-cyan/60 transition-all hover:shadow-glow-primary whitespace-nowrap"
+                        className="group flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-secondary/50 border border-border hover:border-primary/60 transition-all whitespace-nowrap"
                     >
-                        <Brain className="w-5 h-5 text-neon-cyan group-hover:animate-pulse" style={{ filter: 'drop-shadow(0 0 6px currentColor)' }} />
-                        <span className="hidden sm:inline font-medium bg-clip-text text-transparent bg-gradient-to-r from-neon-cyan to-neon-purple">
+                        <Brain className="w-5 h-5 text-primary group-hover:animate-pulse" />
+                        <span className="hidden sm:inline font-medium text-foreground">
                             The Cortex
                         </span>
                     </Link>
@@ -175,10 +175,10 @@ export default async function DashboardPage() {
                     {/* Timeline Button */}
                     <Link
                         href="/timeline"
-                        className="group flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-gradient-to-r from-neon-pink/20 to-neon-cyan/20 border border-neon-pink/40 hover:border-neon-pink/60 transition-all hover:shadow-glow-secondary whitespace-nowrap"
+                        className="group flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-secondary/50 border border-border hover:border-accent/60 transition-all whitespace-nowrap"
                     >
-                        <Calendar className="w-5 h-5 text-neon-pink group-hover:animate-pulse" style={{ filter: 'drop-shadow(0 0 6px currentColor)' }} />
-                        <span className="hidden sm:inline font-medium bg-clip-text text-transparent bg-gradient-to-r from-neon-pink to-neon-cyan">
+                        <Calendar className="w-5 h-5 text-accent group-hover:animate-pulse" />
+                        <span className="hidden sm:inline font-medium text-foreground">
                             Timeline
                         </span>
                     </Link>
@@ -186,7 +186,7 @@ export default async function DashboardPage() {
                     {/* Settings */}
                     <Link
                         href="/dashboard/settings"
-                        className="flex items-center gap-2 text-slate-400 hover:text-neon-cyan transition-colors"
+                        className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
                     >
                         <Settings className="w-5 h-5" />
                         <span className="hidden sm:inline">Settings</span>
@@ -197,7 +197,7 @@ export default async function DashboardPage() {
 
                     {/* Sign Out */}
                     <form action="/auth/signout" method="post">
-                        <button className="flex items-center gap-2 text-slate-400 hover:text-neon-cyan transition-colors">
+                        <button className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                             <LogOut className="w-5 h-5" />
                             <span className="hidden sm:inline">Sign Out</span>
                         </button>

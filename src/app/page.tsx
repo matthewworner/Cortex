@@ -1,5 +1,11 @@
-import { redirect } from "next/navigation"
+import Hero from "@/components/landing/hero"
+import Features from "@/components/landing/features"
 
 export default function HomePage() {
-  redirect("/dashboard")
+    return (
+        <main>
+            <Hero />
+            <Features />
+        </main>
+    )
 }

@@ -108,9 +108,9 @@ export function DashboardContent({
       <div className="md:hidden fixed bottom-6 right-6 z-50">
         <button
           onClick={() => setIsMobileChatOpen(true)}
-          className="w-14 h-14 bg-neon-cyan rounded-full shadow-glow-primary hover:bg-cyan-500 transition-colors flex items-center justify-center"
+          className="w-14 h-14 bg-primary rounded-full shadow-lg hover:bg-primary/90 transition-colors flex items-center justify-center"
         >
-          <MessageCircle className="w-6 h-6 text-background-dark" />
+          <MessageCircle className="w-6 h-6 text-primary-foreground" />
         </button>
       </div>
 

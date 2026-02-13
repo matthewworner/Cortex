@@ -52,8 +52,8 @@ const config: Config = {
                 "background-dark": "#0A192F",
             },
             fontFamily: {
-                display: ["Orbitron", "sans-serif"],
-                sans: ["Roboto", "sans-serif"], // Overriding default sans
+                display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+                sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
             },
             boxShadow: {
                 'glow-primary': '0 0 15px rgba(0, 229, 255, 0.6), 0 0 5px rgba(0, 229, 255, 0.8)',

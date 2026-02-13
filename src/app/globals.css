@@ -32,6 +32,11 @@
     --intelligence-slate: 220 10% 25%;
     --intelligence-muted: 220 8% 45%;
 
+    /* Accent Colors (replacing neon over-reliance) */
+    --accent-primary: 190 80% 45%;
+    --accent-secondary: 320 70% 55%;
+    --accent-tertiary: 270 60% 55%;
+
     /* Typography Hierarchy */
     --font-display: 'Crimson Text', serif;
     --font-body: 'Inter', sans-serif;
@@ -113,6 +118,11 @@
     --intelligence-charcoal: 220 15% 95%;
     --intelligence-slate: 220 20% 25%;
     --intelligence-muted: 220 8% 65%;
+
+    /* Accent Colors (replacing neon over-reliance) */
+    --accent-primary: 190 80% 55%;
+    --accent-secondary: 320 70% 65%;
+    --accent-tertiary: 270 60% 65%;
   }
 
   * {

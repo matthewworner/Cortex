@@ -36,11 +36,11 @@ function TypingIndicator() {
      if (prefersReducedMotion) {
          return (
              <div className="flex justify-start">
-                 <div className="bg-[#0a0f1f]/80 border border-[#2c3b5a] rounded-2xl px-5 py-3">
+                 <div className="bg-card border border-border rounded-2xl px-5 py-3">
                      <div className="flex space-x-1">
-                         <div className="w-2 h-2 bg-neon-cyan rounded-full"></div>
-                         <div className="w-2 h-2 bg-neon-cyan rounded-full"></div>
-                         <div className="w-2 h-2 bg-neon-cyan rounded-full"></div>
+                         <div className="w-2 h-2 bg-primary rounded-full"></div>
+                         <div className="w-2 h-2 bg-primary rounded-full"></div>
+                         <div className="w-2 h-2 bg-primary rounded-full"></div>
                      </div>
                  </div>
              </div>
@@ -54,12 +54,12 @@ function TypingIndicator() {
              animate={{ opacity: 1, x: 0, scale: 1 }}
              transition={springs.smooth}
          >
-             <div className="bg-[#0a0f1f]/80 border border-[#2c3b5a] rounded-2xl px-5 py-3">
+             <div className="bg-card border border-border rounded-2xl px-5 py-3">
                  <div className="flex space-x-1">
                      {[0, 1, 2].map((index) => (
                          <motion.div
                              key={index}
-                             className="w-2 h-2 bg-neon-cyan rounded-full"
+                             className="w-2 h-2 bg-primary rounded-full"
                              animate={{ y: [0, -8, 0] }}
                              transition={{
                                  repeat: Infinity,
@@ -186,9 +186,8 @@ export function ChatPanel({ conversationId, onConversationChange }: Props) {
 
     return (
         <>
-            {/* Background grid effect */}
-            <div className="absolute inset-0 bg-grid-slate-700/[0.05] bg-[bottom_1px_center]" style={{ maskImage: 'linear-gradient(to bottom, transparent, black)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, black)' }}></div>
-            <div className="absolute inset-0 rounded-xl pointer-events-none border border-black/5"></div>
+            {/* Subtle background */}
+            <div className="absolute inset-0 rounded-xl pointer-events-none border border-border/50"></div>
 
             {/* Messages */}
             <div className="flex-grow flex items-center justify-center text-center my-8 z-10 overflow-y-auto">
@@ -209,8 +208,8 @@ export function ChatPanel({ conversationId, onConversationChange }: Props) {
                                 >
                                     <div
                                         className={`max-w-[85%] rounded-2xl px-5 py-3 shadow-sm ${msg.role === "user"
-                                            ? "bg-neon-cyan text-background-dark font-medium shadow-glow-primary"
-                                            : "bg-[#0a0f1f]/80 border border-[#2c3b5a] text-slate-200"
+                                            ? "bg-primary text-primary-foreground font-medium"
+                                            : "bg-card border border-border text-foreground"
                                             }`}
                                     >
                                         {msg.role === "assistant" ? (
@@ -234,7 +233,7 @@ export function ChatPanel({ conversationId, onConversationChange }: Props) {
                                 animate={{ opacity: 1, x: 0, scale: 1 }}
                                 transition={springs.smooth}
                             >
-                                <div className="max-w-[85%] bg-[#0a0f1f]/80 border border-[#2c3b5a] rounded-2xl px-5 py-3 text-slate-200">
+                                <div className="max-w-[85%] bg-card border border-border rounded-2xl px-5 py-3 text-foreground">
                                     <StreamingText
                                         words={streamingWords}
                                         isComplete={false}
@@ -256,12 +255,12 @@ export function ChatPanel({ conversationId, onConversationChange }: Props) {
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="Ask me anything..."
                         disabled={isLoading}
-                        className="w-full pl-4 pr-12 py-3 bg-[#0a0f1f] border border-[#2c3b5a] rounded-lg focus:ring-2 focus:ring-neon-cyan focus:border-neon-cyan transition-all placeholder:text-slate-400 text-white"
+                        className="w-full pl-4 pr-12 py-3 bg-background border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all placeholder:text-muted-foreground text-foreground"
                     />
                     <button
                         type="submit"
                         disabled={isLoading || !input.trim()}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-md bg-neon-cyan text-white hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                         <Send className="w-5 h-5" />
                     </button>

@@ -122,10 +122,10 @@ export function MorningBriefingCard({
     // Urgency styles
     const urgencyStyles = {
         calm: {
-            border: 'border-neon-cyan/20',
-            glow: 'shadow-[0_0_50px_-12px_rgba(0,255,255,0.15)]',
-            icon: 'text-neon-cyan',
-            bg: 'from-neon-cyan/5 to-transparent',
+            border: 'border-primary/20',
+            glow: 'shadow-[0_0_50px_-12px_rgba(0,0,0,0.15)]',
+            icon: 'text-primary',
+            bg: 'from-primary/5 to-transparent',
         },
         busy: {
             border: 'border-yellow-500/20',
@@ -209,13 +209,13 @@ export function MorningBriefingCard({
                 <motion.div
                     className="absolute inset-0 pointer-events-none"
                     style={{
-                        background: `radial-gradient(circle at 50% 50%, rgba(0,255,255,0.05), transparent 70%)`,
+                        background: `radial-gradient(circle at 50% 50%, rgba(var(--primary-rgb), 0.05), transparent 70%)`,
                     }}
                     animate={{
                         background: [
-                            'radial-gradient(circle at 30% 30%, rgba(0,255,255,0.05), transparent 70%)',
-                            'radial-gradient(circle at 70% 70%, rgba(0,255,255,0.05), transparent 70%)',
-                            'radial-gradient(circle at 30% 30%, rgba(0,255,255,0.05), transparent 70%)',
+                            'radial-gradient(circle at 30% 30%, rgba(var(--primary-rgb), 0.05), transparent 70%)',
+                            'radial-gradient(circle at 70% 70%, rgba(var(--primary-rgb), 0.05), transparent 70%)',
+                            'radial-gradient(circle at 30% 30%, rgba(var(--primary-rgb), 0.05), transparent 70%)',
                         ],
                     }}
                     transition={{
@@ -331,9 +331,9 @@ export function MorningBriefingCard({
                             onClick={onExpandChat}
                             className={cn(
                                 'px-4 py-2.5 rounded-xl',
-                                'bg-neon-cyan/10 border border-neon-cyan/30',
-                                'text-neon-cyan font-medium',
-                                'hover:bg-neon-cyan/20 transition-colors',
+                                'bg-primary/10 border border-primary/30',
+                                'text-primary font-medium',
+                                'hover:bg-primary/20 transition-colors',
                                 'flex items-center gap-2'
                             )}
                             whileHover={{ scale: 1.02 }}
@@ -438,7 +438,7 @@ export function CompactBriefing({
             whileTap={prefersReducedMotion ? {} : { scale: 0.99 }}
         >
             <div className="flex items-center gap-3">
-                <Brain className="text-neon-cyan shrink-0" size={20} />
+                <Brain className="text-primary shrink-0" size={20} />
                 <p className="text-sm text-white/80 line-clamp-2">
                     {truncatedText}
                 </p>

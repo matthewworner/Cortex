@@ -55,18 +55,18 @@ export function NavTabs({ emailCount, eventCount, todoCount }: NavTabsProps) {
                             <button
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all border ${isActive
-                                        ? 'bg-neon-cyan/10 text-neon-cyan font-medium border-neon-cyan/30 shadow-glow-primary'
-                                        : 'bg-[#10182c]/50 hover:bg-[#10182c] border-[#2c3b5a] text-slate-300'
+                                        ? 'bg-primary/10 text-primary font-medium border-primary/30'
+                                        : 'bg-secondary/50 hover:bg-secondary border-border text-muted-foreground'
                                     }`}
                             >
-                                <Icon className={`w-4 h-4 ${isActive ? 'text-neon-cyan' : ''}`} />
-                                <span className={isActive ? 'font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-cyan-400' : ''}>
+                                <Icon className={`w-4 h-4 ${isActive ? 'text-primary' : ''}`} />
+                                <span className={isActive ? 'font-medium text-foreground' : ''}>
                                     {tab.label}
                                 </span>
                                 {tab.count !== null && (
                                     <span className={`ml-1 text-xs font-bold px-2 py-0.5 rounded-full ${isActive
-                                            ? 'text-white bg-gradient-to-r from-pink-500 to-fuchsia-500 shadow-glow-pink'
-                                            : 'bg-[#2c3b5a] text-slate-300'
+                                            ? 'text-primary-foreground bg-primary'
+                                            : 'bg-muted text-muted-foreground'
                                         }`}>
                                         {tab.count}
                                     </span>
